@@ -799,7 +799,13 @@ tbody tr:hover {
   color: var(--text-muted);
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.photo-meta span:last-child {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* Editable Vendor Form & Controls */
