@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🤠 콘텐츠팀 인수인계서</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Mobile Top Header -->
+  <header class="mobile-header">
+    <div style="display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;">
+      <span>🤠</span>
+      <span>콘텐츠팀 인수인계서</span>
+    </div>
+    <button class="menu-btn" id="mobileMenuBtn" aria-label="메뉴 열기">☰ 목차</button>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-icon">🤠</div>
+          <div>
+            <div class="brand-title">콘텐츠팀 인수인계서</div>
+            <div class="brand-sub">대학국 콘텐츠팀 핸드북</div>
+          </div>
+        </div>
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="search" id="searchInput" placeholder="현수막, 주보, 계정 검색..." autocomplete="off" />
+          <span class="search-kbd">⌘K</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="인수인계서 목차">
+        <div class="nav-group">
+          <div class="nav-group-label">시작하기</div>
+          <a href="#overview" class="nav-link active">🔥 기본 정보 · 바로가기</a>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">🎨 디자인 · 영상</div>
+          <a href="#design-sizes" class="nav-link">
+            <span>📐 현수막 · 디자인 사이즈</span>
+            <span class="nav-badge">핵심</span>
+          </a>
+          <a href="#vendors" class="nav-link">🏪 출력 · 디자인 주문 업체</a>
+          <a href="#design-files" class="nav-link">🗂 디자인 파일 · 주보 제작</a>
+          <a href="#video" class="nav-link">🎬 영상 사이즈 · 폴더 · 촬영</a>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">🔐 계정 · 소통</div>
+          <a href="#accounts" class="nav-link">🔐 계정 · 출입 관리</a>
+          <a href="#communication" class="nav-link">💬 소통 가이드 · 팀 케어</a>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">🗓 사역 운영</div>
+          <a href="#weekly" class="nav-link">✅ 요일별 사역 · 스케치</a>
+          <a href="#quarterly" class="nav-link">📅 분기별 사역 (1~4분기)</a>
+          <a href="#handover" class="nav-link">☑️ 인계 체크리스트 · 마무리</a>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        인계자 권은혜 → 인수자 윤여준 · 심채은<br />
+        사진 클릭 시 전체 화면 확대 가능
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <div class="container">
+        <!-- Hero -->
+        <section class="hero" id="overview">
+          <div class="hero-eyebrow">🤠 대학국 콘텐츠팀 공식 인수인계 매뉴얼</div>
+          <h1>콘텐츠팀 인수인계서</h1>
+          <p>
+            현수막·예배당 사이즈와 참고 사진, 출력 업체 정리, 주보·영상 제작 가이드, 공용 계정 및 분기별·요일별 사역 흐름을 한 페이지에서 바로 찾아볼 수 있도록 정리했습니다.
+          </p>
+          <div class="hero-pills">
+            <a href="#design-sizes" class="hero-pill hero-pill-highlight">🚩 현수막 사이즈 바로보기</a>
+            <a href="#vendors" class="hero-pill">🏪 주문 업체 관리</a>
+            <a href="#design-files" class="hero-pill">📰 주보 제작 가이드</a>
+            <a href="#accounts" class="hero-pill">🔐 공용 계정</a>
+            <a href="#weekly" class="hero-pill">✅ 요일별 체크리스트</a>
+          </div>
+        </section>
+
+        <!-- Search Status -->
+        <div class="search-status" id="searchStatus">
+          <span id="searchStatusText"></span>
+          <button class="search-clear-btn" id="searchClearBtn">검색 초기화</button>
+        </div>
+
+        <!-- 1. 기본 정보 & 바로가기 -->
+        <section class="section searchable-section" data-title="기본 정보 바로가기 인계자 인수자 드라이브 단톡방">
+          <div class="grid-2">
+            <div class="callout callout-warm">
+              <div class="callout-title">🔥 기본 정보</div>
+              <ul class="info-list">
+                <li>
+                  <span class="info-label">👤 인계자</span>
+                  <span class="info-value">권은혜</span>
+                </li>
+                <li>
+                  <span class="info-label">🙋 인수자 (팀장)</span>
+                  <span class="info-value">윤여준</span>
+                </li>
+                <li>
+                  <span class="info-label">🙋 인수자 (부팀장)</span>
+                  <span class="info-value">심채은</span>
+                </li>
+                <li>
+                  <span class="info-label">📞 인계 후 문의</span>
+                  <span class="info-value">콘텐츠팀 단톡방 / 개별 연락</span>
+                </li>
+                <li>
+                  <span class="info-label">📅 사역 연도</span>
+                  <span class="info-value">매년 12월 시작 (1분기: 12~2월)</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="callout">
+              <div class="callout-title">👆 바로가기 링크</div>
+              <ul class="info-list">
+                <li>
+                  <span class="info-label">🔗 디자인 파일 드라이브</span>
+                  <span class="info-value">
+                    <a href="https://drive.google.com/drive/folders/142qh7QLREZ4RmGdzkfe0GVtJO5OB5Gns" target="_blank" rel="noopener">구글 드라이브 열기 ↗</a>
+                  </span>
+                </li>
+                <li>
+                  <span class="info-label">🔗 주보 아카이빙 드라이브</span>
+                  <span class="info-value">
+                    <a href="https://drive.google.com/drive/folders/1K_5RJGnaisI7iqYA3Rq2rhL0pa7ojRiB" target="_blank" rel="noopener">구글 드라이브 열기 ↗</a>
+                  </span>
+                </li>
+                <li>
+                  <span class="info-label">📄 드라이브 자료 공유법</span>
+                  <span class="info-value">
+                    <a href="assets/drive-sharing-guide.pdf" target="_blank" rel="noopener">PDF 가이드 열기 ↗</a>
+                  </span>
+                </li>
+                <li>
+                  <span class="info-label">🔗 예배 스케치 / 영상 드라이브</span>
+                  <span class="info-value"><span class="placeholder-tag">contentsgroup24@gmail.com</span></span>
+                </li>
+                <li>
+                  <span class="info-label">💬 주요 소통 채널</span>
+                  <span class="info-value">주보 소통방 · 콘텐츠팀 · 대학국 단톡방</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. 디자인 & 현수막 사이즈 (핵심) -->
+        <section class="section searchable-section" id="design-sizes" data-title="현수막 사이즈 배너 드림홀 원니스홀 무대 원단 새가족 데스크 아이언 배너 예배당 홀 주보 디자인">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <div class="section-icon" style="background:#FEF3C7;">📐</div>
+              <div>
+                <h2>현수막 · 디자인 사이즈 &amp; 참고 사진</h2>
+                <p class="section-desc">가장 자주 확인하는 현수막 사이즈 7종을 최상단에 정리했습니다. 치수를 누르면 바로 복사됩니다.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Top 3 Highlight Banner Cards -->
+          <div class="banner-highlight-grid">
+            <div class="size-kpi">
+              <span class="size-kpi-tag">🚩 드림홀 대표 현수막</span>
+              <span class="size-kpi-name">무대 (중앙 대형)</span>
+              <div class="size-kpi-dim">
+                <span>4450 × 3870 mm</span>
+                <button class="copy-btn" data-copy="4450*3870(mm)">복사</button>
+              </div>
+            </div>
+            <div class="size-kpi">
+              <span class="size-kpi-tag">🚩 드림홀 대표 현수막</span>
+              <span class="size-kpi-name">무대 (중앙 중간)</span>
+              <div class="size-kpi-dim">
+                <span>4450 × 1800 mm</span>
+                <button class="copy-btn" data-copy="4450*1800(mm)">복사</button>
+              </div>
+            </div>
+            <div class="size-kpi">
+              <span class="size-kpi-tag">🚩 대형 행사 현수막</span>
+              <span class="size-kpi-name">원니스홀 전체 현수막</span>
+              <div class="size-kpi-dim">
+                <span>7000 × 3800 mm</span>
+                <button class="copy-btn" data-copy="7000*3800(mm)">복사</button>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="sub-heading">📏 전체 사이즈 표</h3>
+          <div class="filter-bar" id="sizeFilterBar">
+            <button class="filter-btn active" data-filter="all">전체 (11)</button>
+            <button class="filter-btn" data-filter="banner">🚩 현수막 · 배너 (7)</button>
+            <button class="filter-btn" data-filter="hall">⛪ 예배당 홀 (3)</button>
+            <button class="filter-btn" data-filter="bulletin">📰 주보 (1)</button>
+          </div>
+
+          <div class="table-wrap">
+            <table id="sizeTable">
+              <thead>
+                <tr>
+                  <th>이름</th>
+                  <th>구분</th>
+                  <th>가로 × 세로</th>
+                  <th>단위</th>
+                  <th>해상도 / 형식</th>
+                  <th>비고</th>
+                  <th>복사</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="row-priority" data-cat="banner">
+                  <td><strong>드림홀 무대 (중앙 대형)</strong></td>
+                  <td><span class="badge badge-amber">현수막</span></td>
+                  <td class="dim-cell">4450 × 3870</td>
+                  <td>mm</td>
+                  <td><span class="placeholder-tag">인쇄용 CMYK</span></td>
+                  <td>드림홀 중앙 대형 현수막 (아래 참고 사진)</td>
+                  <td><button class="copy-btn" data-copy="4450*3870(mm)">복사</button></td>
+                </tr>
+                <tr class="row-priority" data-cat="banner">
+                  <td><strong>드림홀 무대 (중앙 중간)</strong></td>
+                  <td><span class="badge badge-amber">현수막</span></td>
+                  <td class="dim-cell">4450 × 1800</td>
+                  <td>mm</td>
+                  <td><span class="placeholder-tag">인쇄용 CMYK</span></td>
+                  <td>드림홀 중앙 중간 현수막 (아래 참고 사진)</td>
+                  <td><button class="copy-btn" data-copy="4450*1800(mm)">복사</button></td>
+                </tr>
+                <tr class="row-priority" data-cat="banner">
+                  <td><strong>드림홀 원단 (양쪽 사이드)</strong></td>
+                  <td><span class="badge badge-amber">현수막</span></td>
+                  <td class="dim-cell">2160 × 3140</td>
+                  <td>mm</td>
+                  <td><span class="placeholder-tag">인쇄용 CMYK</span></td>
+                  <td>드림홀 양쪽 사이드 원단</td>
+                  <td><button class="copy-btn" data-copy="2160*3140(mm)">복사</button></td>
+                </tr>
+                <tr class="row-priority" data-cat="banner">
+                  <td><strong>드림홀 새가족 데스크</strong></td>
+                  <td><span class="badge badge-amber">현수막</span></td>
+                  <td class="dim-cell">3780 × 2400</td>
+                  <td>mm</td>
+                  <td><span class="placeholder-tag">인쇄용 CMYK</span></td>
+                  <td>드림홀 입구 데스크</td>
+                  <td><button class="copy-btn" data-copy="3780*2400(mm)">복사</button></td>
+                </tr>
+                <tr class="row-priority" data-cat="banner">
+                  <td><strong>원니스홀 전체 현수막</strong></td>
+                  <td><span class="badge badge-amber">현수막</span></td>
+                  <td class="dim-cell">7000 × 3800</td>
+                  <td>mm</td>
+                  <td><span class="placeholder-tag">인쇄용 CMYK</span></td>
+                  <td>원니스홀 전체 (아래 참고 사진)</td>
+                  <td><button class="copy-btn" data-copy="7000*3800(mm)">복사</button></td>
+                </tr>
+                <tr class="row-priority" data-cat="banner">
+                  <td><strong>일반 현수막 (사진 촬영용)</strong></td>
+                  <td><span class="badge badge-amber">현수막</span></td>
+                  <td class="dim-cell">5000 × 900</td>
+                  <td>mm</td>
+                  <td><span class="placeholder-tag">인쇄용 CMYK</span></td>
+                  <td>단체 사진 촬영용 가로 현수막</td>
+                  <td><button class="copy-btn" data-copy="5000*900(mm)">복사</button></td>
+                </tr>
+                <tr class="row-priority" data-cat="banner">
+                  <td><strong>일반 배너 (아이언 배너)</strong></td>
+                  <td><span class="badge badge-purple">배너</span></td>
+                  <td class="dim-cell">600 × 1800</td>
+                  <td>mm</td>
+                  <td><span class="placeholder-tag">인쇄용 CMYK</span></td>
+                  <td>스탠드형 아이언 배너</td>
+                  <td><button class="copy-btn" data-copy="600*1800(mm)">복사</button></td>
+                </tr>
+                <tr data-cat="hall">
+                  <td><strong>예배당 홀 — 드림홀</strong></td>
+                  <td><span class="badge badge-blue">예배당 홀</span></td>
+                  <td class="dim-cell">1920 × 1080</td>
+                  <td>px</td>
+                  <td>16:9 기본 HD</td>
+                  <td>기본 송출 규격</td>
+                  <td><button class="copy-btn" data-copy="1920*1080">복사</button></td>
+                </tr>
+                <tr data-cat="hall">
+                  <td><strong>예배당 홀 — 스카이아트홀</strong></td>
+                  <td><span class="badge badge-blue">예배당 홀</span></td>
+                  <td class="dim-cell">4088 × 1956</td>
+                  <td>px</td>
+                  <td>전체 스크린</td>
+                  <td>영상 섹션 참고 사진 확인</td>
+                  <td><button class="copy-btn" data-copy="4088*1956">복사</button></td>
+                </tr>
+                <tr data-cat="hall">
+                  <td><strong>예배당 홀 — 커버넌트홀</strong></td>
+                  <td><span class="badge badge-blue">예배당 홀</span></td>
+                  <td class="dim-cell">4864 × 1024</td>
+                  <td>px</td>
+                  <td>전체 스크린</td>
+                  <td>와이드 스크린 규격</td>
+                  <td><button class="copy-btn" data-copy="4864*1024">복사</button></td>
+                </tr>
+                <tr data-cat="bulletin">
+                  <td><strong>주보 기획면 / 내지</strong></td>
+                  <td><span class="badge badge-emerald">주보</span></td>
+                  <td class="dim-cell">대지 2장</td>
+                  <td>mm</td>
+                  <td>300ppi · 인쇄 PDF(CMYK) / 보고 JPEG(RGB)</td>
+                  <td>매주 표지·기획면(컬러) + 내지(흑백)</td>
+                  <td><button class="copy-btn" data-copy="인쇄 PDF(CMYK) / 보고 RGB 4x JPEG 100 300ppi">복사</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="sub-heading">🖼 현수막 실제 설치 참고 사진 (클릭 시 확대)</h3>
+          <div class="gallery-grid">
+            <figure class="photo-card" data-lightbox="assets/banner-dreamhall-large.jpg" data-caption="드림홀 무대 (중앙 대형) — 4450 × 3870 mm">
+              <img class="photo-thumb" src="assets/banner-dreamhall-large.jpg" alt="드림홀 무대 중앙 대형 현수막 참고 사진" loading="lazy" />
+              <figcaption class="photo-caption">
+                <div class="photo-title">🚩 드림홀 무대 (중앙 대형)</div>
+                <div class="photo-meta"><span>4450 × 3870 mm</span><span>클릭 확대 ↗</span></div>
+              </figcaption>
+            </figure>
+
+            <figure class="photo-card" data-lightbox="assets/banner-dreamhall-mid.jpg" data-caption="드림홀 무대 (중앙 중간) — 4450 × 1800 mm">
+              <img class="photo-thumb" src="assets/banner-dreamhall-mid.jpg" alt="드림홀 무대 중앙 중간 현수막 참고 사진" loading="lazy" />
+              <figcaption class="photo-caption">
+                <div class="photo-title">🚩 드림홀 무대 (중앙 중간)</div>
+                <div class="photo-meta"><span>4450 × 1800 mm</span><span>클릭 확대 ↗</span></div>
+              </figcaption>
+            </figure>
+
+            <figure class="photo-card" data-lightbox="assets/banner-onenesshall.jpg" data-caption="원니스홀 전체 현수막 — 7000 × 3800 mm">
+              <img class="photo-thumb" src="assets/banner-onenesshall.jpg" alt="원니스홀 전체 현수막 참고 사진" loading="lazy" />
+              <figcaption class="photo-caption">
+                <div class="photo-title">🚩 원니스홀 전체 현수막</div>
+                <div class="photo-meta"><span>7000 × 3800 mm</span><span>클릭 확대 ↗</span></div>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 3. 출력 · 디자인 주문 업체 (추가 요청) -->
+        <section class="section searchable-section" id="vendors" data-title="현수막 업체 디자인 주문 업체 인쇄소 배너 주보 굿즈 제작 주문 방법">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <div class="section-icon" style="background:#FFF1F2;">🏪</div>
+              <div>
+                <h2>출력 · 디자인 주문 업체</h2>
+                <p class="section-desc">현수막, 배너, 주보, 굿즈 등 디자인 제작·주문 업체를 한곳에서 관리합니다. 각 셀을 눌러 바로 입력하거나 새 업체를 추가할 수 있습니다.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="vendor-toolbar">
+            <span class="vendor-hint">💡 셀을 클릭해 바로 수정 가능 (브라우저에 자동 저장 · 공유 반영은 아래 <strong>목록 복사</strong> 활용)</span>
+            <div class="vendor-actions">
+              <button class="btn btn-primary btn-sm" id="toggleVendorFormBtn">+ 업체 추가</button>
+              <button class="btn btn-sm" id="copyVendorsBtn">📋 업체 목록 복사</button>
+              <button class="btn btn-sm btn-danger" id="resetVendorsBtn">초기화</button>
+            </div>
+          </div>
+
+          <form class="vendor-form" id="vendorForm">
+            <div class="vendor-form-grid">
+              <div class="field">
+                <label for="vCat">구분</label>
+                <select id="vCat">
+                  <option value="🚩 현수막">🚩 현수막</option>
+                  <option value="🪧 배너">🪧 배너</option>
+                  <option value="📰 주보 · 인쇄물">📰 주보 · 인쇄물</option>
+                  <option value="🎁 굿즈 · 기타 디자인">🎁 굿즈 · 기타 디자인</option>
+                  <option value="➕ 기타 업체">➕ 기타 업체</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="vName">업체명</label>
+                <input id="vName" type="text" placeholder="예: ○○애드 / 프린트시티" required />
+              </div>
+              <div class="field">
+                <label for="vItem">주문 품목</label>
+                <input id="vItem" type="text" placeholder="예: 드림홀 현수막, 아이언 배너" />
+              </div>
+              <div class="field">
+                <label for="vContact">사이트 / 연락처</label>
+                <input id="vContact" type="text" placeholder="URL 또는 담당자 연락처" />
+              </div>
+              <div class="field">
+                <label for="vMethod">주문 방법 · 결제</label>
+                <input id="vMethod" type="text" placeholder="예: 사이트 업로드 후 법인카드/이체" />
+              </div>
+              <div class="field">
+                <label for="vNote">소요 기간 / 주의사항</label>
+                <input id="vNote" type="text" placeholder="예: 2~3일 소요, 아일렛/열재단 지정" />
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;justify-content:flex-end;">
+              <button type="button" class="btn btn-sm" id="cancelVendorBtn">취소</button>
+              <button type="submit" class="btn btn-primary btn-sm">업체 저장</button>
+            </div>
+          </form>
+
+          <div class="table-wrap">
+            <table id="vendorTable">
+              <thead>
+                <tr>
+                  <th>구분</th>
+                  <th>업체명</th>
+                  <th>주문 품목</th>
+                  <th>사이트 / 연락처</th>
+                  <th>주문 방법 · 결제</th>
+                  <th>소요 기간 / 비고</th>
+                  <th style="width:64px;">관리</th>
+                </tr>
+              </thead>
+              <tbody id="vendorTableBody">
+                <!-- Rendered by app.js -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 4. 디자인 파일 보관 & 주보 제작 가이드 -->
+        <section class="section searchable-section" id="design-files" data-title="디자인 파일 보관 드라이브 아카이빙 파일 이름 규칙 주보 제작 기획면 내지 CMYK RGB 온라인 주보 크롭">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <div class="section-icon" style="background:#ECFDF5;">🗂</div>
+              <div>
+                <h2>디자인 파일 보관 &amp; 주보 제작 가이드</h2>
+                <p class="section-desc">구글 드라이브 아카이빙 위치, 파일 이름 규칙, 매주 주보 제작·보고·인쇄 체크사항입니다.</p>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="sub-heading">📁 디자인 파일 보관 위치</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>구분</th>
+                  <th>위치 (링크)</th>
+                  <th>설명</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>🎨 디자인 원본 (AI / PSD 등)</strong></td>
+                  <td><a href="https://drive.google.com/drive/folders/142qh7QLREZ4RmGdzkfe0GVtJO5OB5Gns" target="_blank" rel="noopener">디자인 아카이빙 드라이브 ↗</a></td>
+                  <td>대학국 전체 디자인 원본 보관</td>
+                </tr>
+                <tr>
+                  <td><strong>🖨 최종 출력본 · 주보 (PNG / PDF)</strong></td>
+                  <td><a href="https://drive.google.com/drive/folders/1K_5RJGnaisI7iqYA3Rq2rhL0pa7ojRiB" target="_blank" rel="noopener">주보 아카이빙 드라이브 ↗</a></td>
+                  <td><code>주보 - 분기 - 월 - YY.MM.DD 주보</code> 형태로 업로드</td>
+                </tr>
+                <tr>
+                  <td><strong>📄 드라이브 자료 공유법</strong></td>
+                  <td><a href="assets/drive-sharing-guide.pdf" target="_blank" rel="noopener">드라이브 자료 공유법 PDF ↗</a></td>
+                  <td>공유 링크 권한 설정 및 업로드 안내서</td>
+                </tr>
+                <tr>
+                  <td><strong>🧩 온라인 주보 템플릿</strong></td>
+                  <td><span class="placeholder-tag">크롭용 파일 (아트보드 6개)</span></td>
+                  <td>보고용 이미지를 클리핑 마스크로 크롭해 매주 이미지 대체 사용</td>
+                </tr>
+                <tr>
+                  <td><strong>⭐ 로고 · 폰트</strong></td>
+                  <td><span class="placeholder-tag">디자인 드라이브 내 별도 정리</span></td>
+                  <td>추가 필요 시 디자인 드라이브에 폴더 고정</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-blue" style="margin-top:16px;">
+            <div class="callout-title">🏷 드라이브 폴더 및 파일 이름 규칙</div>
+            <ul class="clean-list">
+              <li><strong>업로드 경로:</strong> <code>25년 대학국 파일 → 분기별 파일 선택</code></li>
+              <li><strong>파일 이름 포맷:</strong> <code>YY.MM.DD 행사 이름</code> (예: <code>24.07.21 대학가요제 본선</code>) <button class="copy-btn" data-copy="YY.MM.DD 행사 이름">포맷 복사</button></li>
+              <li><strong>주보 업로드 예시:</strong> <code>주보 - 2분기 - 6월 - 25.06.15 주보</code> ⇒ 모든 파일 이 형태로 업로드</li>
+            </ul>
+          </div>
+
+          <h3 class="sub-heading">📰 매주 주보 제작 · 보고 및 인쇄 확인사항</h3>
+          <div class="grid-2">
+            <div class="callout">
+              <div class="callout-title">🎨 면별 수정 포인트</div>
+              <ul class="clean-list">
+                <li><strong>기획(컬러)면:</strong> 표지(주일 제목/본문) + 기획면(지난주 대학국 행사 / 대학국 스케줄 — <strong>매주 변동</strong>)</li>
+                <li><strong>내지(흑백)면:</strong> 주일 예배 순서(기도순서), 헌금 내역, 강단 요약본, 새가족 양육반 현황, 광고 수정</li>
+                <li><strong>보고 / 완료 전 필수 체크:</strong>
+                  <br />① 구원의길 옆 <strong>검정 표시선</strong> 확인
+                  <br />② 기획면 <strong>접는선</strong> 확인
+                </li>
+              </ul>
+            </div>
+
+            <div class="callout callout-emerald">
+              <div class="callout-title">📤 주보 내보내기 규격</div>
+              <ul class="clean-list">
+                <li><strong>인쇄용 파일:</strong> <code>PDF</code> · <code>CMYK</code></li>
+                <li><strong>낱장(대지 2장) 보고용:</strong> <code>RGB</code> · <code>4x JPEG 100</code> · <code>300ppi</code> (톱니 설정에서 컬러 변경, 대지 1·2로 내보내 크롭용 파일과 같은 폴더 저장)</li>
+                <li><strong>온라인 주보:</strong> 아트보드 6개 생성 후, 보고용 이미지를 클리핑 마스크로 크롭하여 <code>(1~6)</code>으로 내보내기 (같은 폴더 저장, 매주 이미지 대체 사용)</li>
+              </ul>
+            </div>
+          </div>
+
+          <h3 class="sub-heading">🖼 주보 참고 예시 이미지 (클릭 시 확대)</h3>
+          <div class="gallery-grid">
+            <figure class="photo-card" data-lightbox="assets/bulletin-color.jpg" data-caption="주보 기획(컬러)면 예시 — 대지 1 (표지 + 기획면)">
+              <img class="photo-thumb" src="assets/bulletin-color.jpg" alt="주보 기획 컬러면 예시" loading="lazy" />
+              <figcaption class="photo-caption">
+                <div class="photo-title">🎨 주보 기획(컬러)면</div>
+                <div class="photo-meta"><span>표지 + 지난주 행사/스케줄</span><span>확대 ↗</span></div>
+              </figcaption>
+            </figure>
+
+            <figure class="photo-card" data-lightbox="assets/bulletin-bw.jpg" data-caption="주보 내지(흑백)면 예시 — 대지 2 (예배 순서·헌금·강단·광고)">
+              <img class="photo-thumb" src="assets/bulletin-bw.jpg" alt="주보 내지 흑백면 예시" loading="lazy" />
+              <figcaption class="photo-caption">
+                <div class="photo-title">📄 주보 내지(흑백)면</div>
+                <div class="photo-meta"><span>예배순서·헌금·강단·광고</span><span>확대 ↗</span></div>
+              </figcaption>
+            </figure>
+
+            <figure class="photo-card" data-lightbox="assets/bulletin-online-crop.png" data-caption="온라인 주보 크롭 예시 — 아트보드 6개 클리핑 마스크 (1~6)">
+              <img class="photo-thumb photo-thumb-contain" src="assets/bulletin-online-crop.png" alt="온라인 주보 크롭 예시" loading="lazy" />
+              <figcaption class="photo-caption">
+                <div class="photo-title">📱 온라인 주보 크롭 (1~6)</div>
+                <div class="photo-meta"><span>아트보드 6개 매주 이미지 대체</span><span>확대 ↗</span></div>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 5. 영상 출력 사이즈 · 폴더 정리 · 촬영 가이드 -->
+        <section class="section searchable-section" id="video" data-title="영상 출력 사이즈 드림홀 스카이아트홀 커버넌트홀 유튜브 인스타그램 폴더 정리 자료 형식 수련회 촬영 가이드 OBS 아이폰">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <div class="section-icon" style="background:#EFF6FF;">🎬</div>
+              <div>
+                <h2>영상 출력 사이즈 · 폴더 정리 · 촬영 가이드</h2>
+                <p class="section-desc">예배당 홀별 영상 해상도, 프로젝트 폴더 구조, 아이폰 멀티 연결(OBS) 및 수련회 촬영 가이드입니다.</p>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="sub-heading">🖥 용도별 영상 출력 사이즈</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>용도</th>
+                  <th>해상도</th>
+                  <th>비율</th>
+                  <th>비고</th>
+                  <th>복사</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>⛪ 예배당 송출 — 드림홀</strong></td>
+                  <td class="dim-cell">1920 × 1080</td>
+                  <td>16:9</td>
+                  <td>기본 HD (시스템팀 전달)</td>
+                  <td><button class="copy-btn" data-copy="1920*1080">복사</button></td>
+                </tr>
+                <tr>
+                  <td><strong>⛪ 예배당 송출 — 스카이아트홀</strong></td>
+                  <td class="dim-cell">4088 × 1956</td>
+                  <td>전체 스크린</td>
+                  <td>아래 스크린 비율 참고 사진 확인</td>
+                  <td><button class="copy-btn" data-copy="4088*1956">복사</button></td>
+                </tr>
+                <tr>
+                  <td><strong>⛪ 예배당 송출 — 커버넌트홀</strong></td>
+                  <td class="dim-cell">4864 × 1024</td>
+                  <td>전체 스크린</td>
+                  <td>와이드 스크린 전체</td>
+                  <td><button class="copy-btn" data-copy="4864*1024">복사</button></td>
+                </tr>
+                <tr>
+                  <td><strong>▶️ 유튜브</strong></td>
+                  <td class="dim-cell">1920 × 1080</td>
+                  <td>16:9</td>
+                  <td>기본 HD</td>
+                  <td><button class="copy-btn" data-copy="1920*1080">복사</button></td>
+                </tr>
+                <tr>
+                  <td><strong>📱 인스타그램 릴스 · 스토리</strong></td>
+                  <td class="dim-cell">1080 × 1920</td>
+                  <td>9:16</td>
+                  <td>세로형 숏폼 표준</td>
+                  <td><button class="copy-btn" data-copy="1080*1920">복사</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid-2" style="margin-top:16px;align-items:start;">
+            <figure class="photo-card" data-lightbox="assets/video-skyarthall.png" data-caption="스카이아트홀 전체 영상 스크린 규격 — 4088 × 1956 px">
+              <img class="photo-thumb photo-thumb-contain" src="assets/video-skyarthall.png" alt="스카이아트홀 전체 영상 사이즈 참고 이미지" loading="lazy" />
+              <figcaption class="photo-caption">
+                <div class="photo-title">🖥 스카이아트홀 스크린 참고 이미지</div>
+                <div class="photo-meta"><span>전체 4088 × 1956 px</span><span>클릭 확대 ↗</span></div>
+              </figcaption>
+            </figure>
+
+            <div>
+              <h3 class="sub-heading" style="margin-top:0;">📁 권장 영상 폴더 구조</h3>
+              <pre class="code-tree">[연도]_[행사명]/
+├── 01_기획        (콘티, 대본, 레퍼런스)
+├── 02_원본소스    (촬영본, 음원, 이미지, 자막)
+├── 03_프로젝트    (프리미어 등 프로젝트 파일)
+├── 04_출력본      (최종 영상)
+└── 05_기타</pre>
+              <ul class="clean-list">
+                <li><strong>파일명 규칙:</strong> <code>YY.MM.DD 행사 이름</code> (프로젝트 파일은 링크 끊김 방지를 위해 원본 소스와 함께 보관)</li>
+                <li><strong>보관 드라이브:</strong> 구글 드라이브 (<code>contentsgroup24@gmail.com</code> 관리)</li>
+                <li><strong>아이폰 멀티 연결 (맥 OBS):</strong> <a href="https://www.youtube.com/watch?v=55tDbzqcXYs" target="_blank" rel="noopener">참고 유튜브 영상 보기 ↗</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <h3 class="sub-heading">🏕 수련회 사진 · 영상 촬영 가이드</h3>
+          <div class="grid-2">
+            <div class="callout callout-warm">
+              <div class="callout-title">🎒 준비물 · 촬영 원칙 · #mood</div>
+              <ul class="clean-list">
+                <li><strong>준비물:</strong> 메인 SD + 여분 SD, 셀렉본 공유 시기(예원뉴스)에 따른 <strong>노트북·리더기</strong> 지참 여부 확인</li>
+                <li><strong>촬영 원칙:</strong> <strong>같은 구도의 사진 + 영상</strong> (고정 상태 7초 이상) / <strong>대학 RT 중심</strong>(개인·단체)</li>
+                <li><strong>#mood:</strong> 전체 흐름 속에서<br />
+                  ① <strong>집중하는 개인</strong> — 은혜(메시지, 기도, 묵상)<br />
+                  ② <strong>함께하는 공동체</strong> — 누림(포럼, 식사, 찬양)
+                </li>
+              </ul>
+            </div>
+
+            <div class="callout">
+              <div class="callout-title">🎯 중요 촬영 포인트 8가지</div>
+              <ol class="clean-list" style="list-style:decimal;">
+                <li>전체 행사장 / 무대 → <strong>각 순서별로</strong></li>
+                <li>찬양하는 모습 (워십)</li>
+                <li>대학국 단체샷 · 개인샷</li>
+                <li>메시지 / 특강 집중하는 모습</li>
+                <li>기도 / 묵상하는 모습</li>
+                <li>팀별 포럼 / 식사</li>
+                <li>자유시간 및 이동</li>
+                <li>담임목사님과의 만남 시간</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. 계정 & 출입 관리 -->
+        <section class="section searchable-section" id="accounts" data-title="계정 유튜브 구글 인스타그램 어도비 미리캔버스 아이클릭아트 엔바토 artlist 미디어위원회실 예원비즈 회의실 안수집사회 사무실 당회장실">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <div class="section-icon" style="background:#F5F3FF;">🔐</div>
+              <div>
+                <h2>계정 · 출입 관리</h2>
+                <p class="section-desc">콘텐츠팀 공용 서비스 8종과 사역 장소 5곳 정보입니다.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout callout-rose" style="margin-bottom:16px;">
+            <div class="callout-title">🔒 보안 안내</div>
+            <p style="font-size:13.5px;color:#881337;">
+              웹페이지 공유 특성상 <strong>비밀번호 · 출입문 번호 · 개인 전화번호는 화면에 직접 표기하지 않았습니다.</strong><br />
+              실제 비밀번호와 연락처는 인계 시 오프라인·비밀번호 관리 앱·기존 비공개 문서(<code>🔒 계정 (1)</code>)를 통해 별도 전달하며, 인계 완료 후 비밀번호 변경을 권장합니다.
+            </p>
+          </div>
+
+          <h3 class="sub-heading">🌐 공용 서비스 계정 (8개)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>서비스</th>
+                  <th>용도</th>
+                  <th>아이디</th>
+                  <th>관리자 / 비고</th>
+                  <th>비밀번호</th>
+                  <th>바로가기</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>대학국 유튜브</strong></td>
+                  <td>대학국 유튜브 운영</td>
+                  <td><code>ywuniv237@gmail.com</code> <button class="copy-btn" data-copy="ywuniv237@gmail.com">복사</button></td>
+                  <td>대학국 공용</td>
+                  <td><span class="badge badge-gray">직접 전달</span></td>
+                  <td><a href="https://www.youtube.com" target="_blank" rel="noopener">열기 ↗</a></td>
+                </tr>
+                <tr>
+                  <td><strong>구글 (Google)</strong></td>
+                  <td>드라이브 관리 계정</td>
+                  <td><code>contentsgroup24@gmail.com</code> <button class="copy-btn" data-copy="contentsgroup24@gmail.com">복사</button></td>
+                  <td>드라이브 메인 관리</td>
+                  <td><span class="badge badge-gray">직접 전달</span></td>
+                  <td><a href="https://drive.google.com" target="_blank" rel="noopener">열기 ↗</a></td>
+                </tr>
+                <tr>
+                  <td><strong>인스타그램</strong></td>
+                  <td>대학국 SNS 운영</td>
+                  <td><code>dunamis_yewon</code> <button class="copy-btn" data-copy="dunamis_yewon">복사</button></td>
+                  <td>대학국 공식 계정</td>
+                  <td><span class="badge badge-gray">직접 전달</span></td>
+                  <td><a href="https://www.instagram.com/dunamis_yewon" target="_blank" rel="noopener">열기 ↗</a></td>
+                </tr>
+                <tr>
+                  <td><strong>어도비 (Adobe)</strong></td>
+                  <td>영상 · 디자인 편집</td>
+                  <td><code>a01027947353@gmail.com</code> <button class="copy-btn" data-copy="a01027947353@gmail.com">복사</button></td>
+                  <td>권은혜</td>
+                  <td><span class="badge badge-gray">직접 전달</span></td>
+                  <td><a href="https://www.adobe.com" target="_blank" rel="noopener">열기 ↗</a></td>
+                </tr>
+                <tr>
+                  <td><strong>미리캔버스</strong></td>
+                  <td>디자인 제작</td>
+                  <td><code>24urleaders@gmail.com</code> <button class="copy-btn" data-copy="24urleaders@gmail.com">복사</button></td>
+                  <td>회장단 계정</td>
+                  <td><span class="badge badge-gray">직접 전달</span></td>
+                  <td><a href="https://www.miricanvas.com" target="_blank" rel="noopener">열기 ↗</a></td>
+                </tr>
+                <tr>
+                  <td><strong>아이클릭아트</strong></td>
+                  <td>영상/사진 스톡</td>
+                  <td><code>icoram</code> <button class="copy-btn" data-copy="icoram">복사</button></td>
+                  <td>청년회 계정</td>
+                  <td><span class="badge badge-gray">직접 전달</span></td>
+                  <td><a href="https://www.iclickart.co.kr" target="_blank" rel="noopener">열기 ↗</a></td>
+                </tr>
+                <tr>
+                  <td><strong>엔바토 (Envato)</strong></td>
+                  <td>영상/사진 스톡</td>
+                  <td><code>blue_banana</code> <button class="copy-btn" data-copy="blue_banana">복사</button></td>
+                  <td>이진명 간사 계정</td>
+                  <td><span class="badge badge-gray">직접 전달</span></td>
+                  <td><a href="https://elements.envato.com" target="_blank" rel="noopener">열기 ↗</a></td>
+                </tr>
+                <tr>
+                  <td><strong>Artlist</strong></td>
+                  <td>영상/음원 스톡</td>
+                  <td><code>shmk1105@gmail.com</code> <button class="copy-btn" data-copy="shmk1105@gmail.com">복사</button></td>
+                  <td>홍석희 장로 계정</td>
+                  <td><span class="badge badge-gray">직접 전달</span></td>
+                  <td><a href="https://artlist.io" target="_blank" rel="noopener">열기 ↗</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="sub-heading">🚪 사무실 · 회의실 출입 및 담당자 (5곳)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>장소</th>
+                  <th>담당자 / 문의처</th>
+                  <th>출입 비밀번호</th>
+                  <th>비고</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>10층 미디어위원회실</strong></td>
+                  <td>임정수 집사 / 김호진 간사</td>
+                  <td><span class="badge badge-gray">직접 전달</span></td>
+                  <td>방문 시 담당자 연락 (연락처 별도 공유)</td>
+                </tr>
+                <tr>
+                  <td><strong>12층 예원비즈 회의실</strong></td>
+                  <td>전공주 집사님</td>
+                  <td><span class="badge badge-gray">직접 전달</span></td>
+                  <td>연락처 별도 공유</td>
+                </tr>
+                <tr>
+                  <td><strong>안수집사회</strong></td>
+                  <td>한상혁 안수집사</td>
+                  <td><span class="badge badge-gray">직접 전달</span></td>
+                  <td>출입문 연락처 참고</td>
+                </tr>
+                <tr>
+                  <td><strong>4층 사무실</strong></td>
+                  <td>대학국 사무실</td>
+                  <td><span class="badge badge-gray">직접 전달</span></td>
+                  <td>-</td>
+                </tr>
+                <tr>
+                  <td><strong>13층 당회장실</strong></td>
+                  <td>-</td>
+                  <td><span class="badge badge-gray">직접 전달</span></td>
+                  <td>토요일 14:00 콘텐츠팀 모임 (13층)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 7. 요일별 사역 & 예배 스케치 -->
+        <section class="section searchable-section" id="weekly" data-title="요일별 사역 체크리스트 일요일 월요일 화요일 수요일 목요일 금요일 토요일 예배 스케치 순번표 주보 리마인드">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <div class="section-icon" style="background:#FEF3C7;">✅</div>
+              <div>
+                <h2>요일별 사역 · 예배 스케치</h2>
+                <p class="section-desc">일요일부터 토요일까지 매주 반복되는 콘텐츠팀 운영 루틴입니다.</p>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="sub-heading">🗓 한 주 한눈에 보기</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:60px;">요일</th>
+                  <th>할 일</th>
+                  <th>담당</th>
+                  <th>채널</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>☀️ 일</strong></td>
+                  <td>예배 스케치 촬영 → 셀렉 → 시스템팀 전달 → 준목님 컨펌 → 단톡방·드라이브 업로드</td>
+                  <td>스케치 당번</td>
+                  <td>대학국 단톡방, 드라이브</td>
+                </tr>
+                <tr>
+                  <td><strong>🌙 월</strong></td>
+                  <td>정해진 사역 없음</td>
+                  <td>-</td>
+                  <td>-</td>
+                </tr>
+                <tr>
+                  <td><strong>🔥 화</strong></td>
+                  <td>주보 기획면 컨펌 → 주보 소통방에 기획면 + 이번 주 제작자 공지</td>
+                  <td>팀장</td>
+                  <td>주보 소통방</td>
+                </tr>
+                <tr>
+                  <td><strong>💧 수</strong></td>
+                  <td>정해진 사역 없음</td>
+                  <td>-</td>
+                  <td>-</td>
+                </tr>
+                <tr>
+                  <td><strong>🌳 목</strong></td>
+                  <td>주보 자료 미제출분 리마인드 → 콘텐츠팀 제작 시작 리마인드</td>
+                  <td>팀장 / 부팀장</td>
+                  <td>주보 소통방, 콘텐츠팀 단톡방</td>
+                </tr>
+                <tr>
+                  <td><strong>✨ 금</strong></td>
+                  <td>토요일 모임 참석 투표 → 일정·시간·장소 공지</td>
+                  <td>팀장 / 부팀장</td>
+                  <td>콘텐츠팀 단톡방</td>
+                </tr>
+                <tr>
+                  <td><strong>🙌 토</strong></td>
+                  <td>14:00 콘텐츠팀 모임 (13층) / 16:00 예배 준비 모임</td>
+                  <td>팀 전체 / 팀장·부팀장</td>
+                  <td>대면</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="sub-heading">☑️ 요일별 세부 체크리스트 (클릭해 체크 가능)</h3>
+          <div class="day-grid">
+            <div class="day-card">
+              <div class="day-card-head">☀️ 일요일 · 예배 스케치</div>
+              <ul class="checklist">
+                <li class="check-item"><input type="checkbox" data-check="sun-1" /><span>스케치 당번 일정 1~2달 치 미리 정리·공유</span></li>
+                <li class="check-item"><input type="checkbox" data-check="sun-2" /><span>당번이 주일 대학국 예배 사진 촬영 (영상은 특별 행사 때만)</span></li>
+                <li class="check-item"><input type="checkbox" data-check="sun-3" /><span>예배 끝나자마자 셀렉 → 시스템팀 전달</span></li>
+                <li class="check-item"><input type="checkbox" data-check="sun-4" /><span>준목님 컨펌 후 대학국 단톡방 + 드라이브 날짜 폴더 업로드</span></li>
+              </ul>
+            </div>
+
+            <div class="day-card">
+              <div class="day-card-head">🔥 화요일 · 주보 기획면</div>
+              <ul class="checklist">
+                <li class="check-item"><input type="checkbox" data-check="tue-1" /><span>주보 기획면 컨펌 받기</span></li>
+                <li class="check-item"><input type="checkbox" data-check="tue-2" /><span>주보 소통방에 기획면 + 이번 주 제작자 공지</span></li>
+              </ul>
+              <div class="day-card-note">📸 <strong>예배 스케치 흐름:</strong> 촬영 → 셀렉 → 시스템팀 전달 → 준목님 컨펌 → 단톡방 업로드 → 드라이브 업로드</div>
+            </div>
+
+            <div class="day-card">
+              <div class="day-card-head">🌳 목요일 · 주보 리마인드</div>
+              <ul class="checklist">
+                <li class="check-item"><input type="checkbox" data-check="thu-1" /><span>주보 소통방: 안 올라온 주보 자료 요청 리마인드</span></li>
+                <li class="check-item"><input type="checkbox" data-check="thu-2" /><span>콘텐츠팀: 제작자가 미리 시작하도록 리마인드</span></li>
+              </ul>
+              <div class="day-card-note">📝 주보 제작자 기도 모임은 예전엔 목요일에 모였으나 현재는 유동적으로 팀에서 의논해 결정합니다.</div>
+            </div>
+
+            <div class="day-card">
+              <div class="day-card-head">✨ 금요일 · 🙌 토요일 모임</div>
+              <ul class="checklist">
+                <li class="check-item"><input type="checkbox" data-check="fri-1" /><span>[금] 토요일 모임 참석 투표 올리기 &amp; 일정·시간·장소 공지</span></li>
+                <li class="check-item"><input type="checkbox" data-check="sat-1" /><span>[토 14:00] 콘텐츠팀 모임 (13층, 팀 전체) — 한 주 나눔 → 주보 제작</span></li>
+                <li class="check-item"><input type="checkbox" data-check="sat-2" /><span>[토 16:00] 예배 준비 모임 — 팀장+부팀장 함께 참석 권장 (요청 즉시 소통)</span></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. 분기별 사역 로드맵 -->
+        <section class="section searchable-section" id="quarterly" data-title="분기별 사역 1분기 2분기 3분기 4분기 졸업 예배 새내기 환영 예배 겨울 수련회 새 학기 부활절 야유회 여름 수련회 가을맞이 추수감사주일 교회 창립 감사 예배">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <div class="section-icon" style="background:#EFF6FF;">📅</div>
+              <div>
+                <h2>분기별 사역 로드맵</h2>
+                <p class="section-desc">교회 사역 연도는 매년 12월에 시작합니다. 각 분기 탭을 눌러 주요 사역과 준비 가이드를 확인하세요.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-bar" role="tablist">
+            <button class="tab-btn active" data-tab="q1">❄️ 1분기 (12~2월)</button>
+            <button class="tab-btn" data-tab="q2">🌱 2분기 (3~5월)</button>
+            <button class="tab-btn" data-tab="q3">☀️ 3분기 (6~8월)</button>
+            <button class="tab-btn" data-tab="q4">🍂 4분기 (9~11월)</button>
+          </div>
+
+          <!-- Q1 -->
+          <div class="tab-panel active" id="tab-q1">
+            <div class="callout callout-blue" style="margin-bottom:12px;">
+              <strong>❄️ 1분기 (12월 ~ 2월) 흐름:</strong> 졸업 예배 → 새내기 환영 예배 → 겨울 수련회
+            </div>
+            <details class="ministry-card" open>
+              <summary>🎓 졸업 예배</summary>
+              <div class="ministry-body">
+                <div class="grid-2">
+                  <div class="callout callout-blue">
+                    <div class="callout-title">🎥 영상 시작 가이드</div>
+                    <p>준목님과 컨셉 회의 → 대본·콘티 작성 → 촬영·편집 → 예배당 송출 규격 확인</p>
+                  </div>
+                  <div class="callout callout-rose">
+                    <div class="callout-title">🎨 디자인 시작 가이드</div>
+                    <p>슬로건·키 문구 확정 → 키 비주얼 작업 → 현수막/배너 사이즈 맞춰 제작·발주</p>
+                  </div>
+                </div>
+                <p style="color:var(--text-muted);font-size:13px;">📌 권장 준비 시작: 예배 4~6주 전 · 협업 부서와 마감 일정 사전 조율</p>
+              </div>
+            </details>
+            <details class="ministry-card">
+              <summary>🌷 새내기 환영 예배</summary>
+              <div class="ministry-body">
+                <p>신입생 환영 분위기에 맞춘 키 비주얼·홍보물·영상 제작 및 당일 예배 스케치(사진+영상) 진행</p>
+              </div>
+            </details>
+            <details class="ministry-card">
+              <summary>⛄ 겨울 수련회</summary>
+              <div class="ministry-body">
+                <p>수련회 홍보 영상·현수막 제작 + 현장 촬영은 위 <a href="#video">수련회 촬영 가이드 (8가지 포인트)</a> 참고</p>
+              </div>
+            </details>
+          </div>
+
+          <!-- Q2 -->
+          <div class="tab-panel" id="tab-q2">
+            <div class="callout callout-emerald" style="margin-bottom:12px;">
+              <strong>🌱 2분기 (3월 ~ 5월) 흐름:</strong> 새 학기 사역(3월) → 부활절(4월) → 야유회(5월)
+            </div>
+            <details class="ministry-card" open>
+              <summary>🏫 새 학기 사역 (3월)</summary>
+              <div class="ministry-body"><p>개강·새 학기 맞이 홍보 디자인 및 영상 제작</p></div>
+            </details>
+            <details class="ministry-card">
+              <summary>✝️ 부활절 (4월)</summary>
+              <div class="ministry-body"><p>부활주일 특집 디자인(현수막/주보 기획면) 및 영상 제작</p></div>
+            </details>
+            <details class="ministry-card">
+              <summary>🧺 야유회 (5월)</summary>
+              <div class="ministry-body"><p>야유회 안내 디자인, 사진 촬영용 현수막(<code>5000×900mm</code>), 현장 스케치 촬영</p></div>
+            </details>
+          </div>
+
+          <!-- Q3 -->
+          <div class="tab-panel" id="tab-q3">
+            <div class="callout callout-warm" style="margin-bottom:12px;">
+              <strong>☀️ 3분기 (6월 ~ 8월) 흐름:</strong> 여름 수련회(7~8월) · 단기선교 및 스케치 영상
+            </div>
+            <details class="ministry-card" open>
+              <summary>🏕️ 여름 수련회 (7~8월)</summary>
+              <div class="ministry-body">
+                <p>여름 수련회 홍보 영상 상영, 현수막(드림홀/원니스홀) 발주, 현장 사진·영상 스케치 촬영 (<a href="#video">수련회 촬영 가이드</a> 참고)</p>
+              </div>
+            </details>
+          </div>
+
+          <!-- Q4 -->
+          <div class="tab-panel" id="tab-q4">
+            <div class="callout callout-rose" style="margin-bottom:12px;">
+              <strong>🍂 4분기 (9월 ~ 11월) 흐름:</strong> 가을맞이 사역(9월) → 추수감사주일 · 교회 창립 감사 예배(10월)
+            </div>
+            <details class="ministry-card" open>
+              <summary>🍁 가을맞이 사역 (9월)</summary>
+              <div class="ministry-body"><p>2학기 개강 및 가을 사역 홍보 디자인·영상 준비</p></div>
+            </details>
+            <details class="ministry-card">
+              <summary>🌾 추수감사주일 (10월)</summary>
+              <div class="ministry-body"><p>추수감사주일 현수막·주보 기획면·예배 영상 제작</p></div>
+            </details>
+            <details class="ministry-card">
+              <summary>⛪ 교회 창립 감사 예배 (10월)</summary>
+              <div class="ministry-body"><p>교회 창립 감사 예배 관련 디자인·영상 제작 및 다음 연도(12월) 인수인계 준비</p></div>
+            </details>
+          </div>
+        </section>
+
+        <!-- 9. 소통 가이드 & 팀 케어 -->
+        <section class="section searchable-section" id="communication" data-title="소통 가이드 준목님 시스템팀 주보 소통방 콘텐츠팀 대학국 예배 준비 모임 팀 케어">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <div class="section-icon" style="background:#FFF1F2;">💬</div>
+              <div>
+                <h2>소통 가이드 · 팀 케어</h2>
+                <p class="section-desc">협업 대상별 소통 시점·채널과 콘텐츠팀 케어 포인트입니다.</p>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="sub-heading">🤝 협업 대상별 소통 표</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>누구와</th>
+                  <th>무엇을</th>
+                  <th>언제</th>
+                  <th>어디서 (채널)</th>
+                  <th>팁</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>준목님</strong></td>
+                  <td>예배 스케치 사진 컨펌, 주요 행사 컨셉 협의</td>
+                  <td>주일 예배 후 / 행사 전</td>
+                  <td>개인톡 / 대면</td>
+                  <td>예배 직후 셀렉본 빠르게 전달</td>
+                </tr>
+                <tr>
+                  <td><strong>시스템팀</strong></td>
+                  <td>셀렉한 예배 스케치 사진 전달, 송출 영상 전달</td>
+                  <td>주일 예배 후 / 예배 전</td>
+                  <td>시스템팀 소통 채널</td>
+                  <td>홀별 해상도 규격 사전 확인</td>
+                </tr>
+                <tr>
+                  <td><strong>주보 기획면 컨펌자</strong></td>
+                  <td>주보 기획면 컨펌</td>
+                  <td>화요일</td>
+                  <td>주보 소통방 / 개인톡</td>
+                  <td>화요일 컨펌 후 제작자 공지</td>
+                </tr>
+                <tr>
+                  <td><strong>주보 소통방</strong></td>
+                  <td>기획면·제작자 공지, 자료 요청 리마인드</td>
+                  <td>화요일, 목요일</td>
+                  <td>주보 소통방</td>
+                  <td>목요일 미제출 자료 체크</td>
+                </tr>
+                <tr>
+                  <td><strong>콘텐츠팀</strong></td>
+                  <td>제작 리마인드, 모임 투표·공지</td>
+                  <td>목요일, 금요일</td>
+                  <td>콘텐츠팀 단톡방</td>
+                  <td>미리 시작할 수 있도록 안내</td>
+                </tr>
+                <tr>
+                  <td><strong>대학국 전체</strong></td>
+                  <td>예배 스케치 사진 공유</td>
+                  <td>주일 컨펌 후</td>
+                  <td>대학국 단톡방</td>
+                  <td>준목님 컨펌 완료 후 업로드</td>
+                </tr>
+                <tr>
+                  <td><strong>예배 준비 모임</strong></td>
+                  <td>예배 관련 디자인·영상 요청 수렴</td>
+                  <td>토요일 16:00</td>
+                  <td>대면</td>
+                  <td>팀장 + 부팀장 함께 참석 권장</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-rose" style="margin-top:16px;">
+            <div class="callout-title">🤍 팀 케어 한마디</div>
+            <p style="font-size:13.5px;color:#374151;">
+              콘텐츠팀은 행사가 있을 때 모여 프로젝트 형식으로 일하기 때문에, 중간중간 팀원들의 컨디션과 상태를 잘 살펴 주는 것이 중요합니다. 토요일 14:00 모임에서 한 주 나눔 시간을 꼭 챙겨 주세요!
+            </p>
+          </div>
+        </section>
+
+        <!-- 10. 인계 체크리스트 & 마무리 -->
+        <section class="section searchable-section" id="handover" data-title="인계 체크리스트 계정 권한 이전 단톡방 방장 카메라 장비 프로젝트 순번표 인계자가 남기는 말">
+          <div class="section-head">
+            <div class="section-title-wrap">
+              <div class="section-icon" style="background:#ECFDF5;">☑️</div>
+              <div>
+                <h2>인계 체크리스트 · 마무리</h2>
+                <p class="section-desc">인계가 끝나기 전에 하나씩 체크해 주세요. 체크 상태는 브라우저에 자동 저장됩니다.</p>
+              </div>
+            </div>
+            <button class="btn btn-sm" id="resetHandoverBtn">체크 초기화</button>
+          </div>
+
+          <div class="progress-wrap">
+            <div class="progress-track">
+              <div class="progress-bar" id="handoverProgressBar"></div>
+            </div>
+            <span class="progress-label" id="handoverProgressLabel">0 / 6 완료</span>
+          </div>
+
+          <ul class="checklist" id="handoverChecklist">
+            <li class="check-item"><input type="checkbox" data-check="ho-1" /><span>계정 아이디 · 비밀번호 전달 완료 (공용 계정 8개 + 출입 비밀번호 5곳)</span></li>
+            <li class="check-item"><input type="checkbox" data-check="ho-2" /><span>구글 드라이브 / 공유 폴더 권한 이전 (디자인 · 주보 · 예배 스케치)</span></li>
+            <li class="check-item"><input type="checkbox" data-check="ho-3" /><span>단톡방 방장 · 관리자 권한 이전 (대학국 단톡방, 주보 소통방, 콘텐츠팀 단톡방)</span></li>
+            <li class="check-item"><input type="checkbox" data-check="ho-4" /><span>장비(카메라, SD카드, 리더기 등) 위치 · 사용법 안내</span></li>
+            <li class="check-item"><input type="checkbox" data-check="ho-5" /><span>진행 중인 프로젝트 및 현수막·인쇄 주문 업체 공유</span></li>
+            <li class="check-item"><input type="checkbox" data-check="ho-6" /><span>예배 스케치 순번표 다음 1~2달 치 작성 완료</span></li>
+          </ul>
+        </section>
+
+        <footer class="site-footer">
+          🤠 대학국 콘텐츠팀 인수인계서 · 인계자 권은혜 → 인수자 윤여준 · 심채은
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 확대 보기">
+    <div class="lightbox-bar">
+      <span id="lightboxCaption"></span>
+      <button class="lightbox-close" id="lightboxClose">닫기 (ESC)</button>
+    </div>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
