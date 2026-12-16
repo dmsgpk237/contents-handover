@@ -6,7 +6,7 @@
   <title>🤠 콘텐츠팀 인수인계서</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable.min.css" />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <!-- Mobile Top Header -->
@@ -358,17 +358,343 @@
         </section>
 
         <!-- 3. 출력 · 디자인 주문 업체 -->
-        <section class="section searchable-section" id="vendors" data-title="현수막 업체 디자인 주문 업체 인쇄소 배너 주보 굿즈 제작 주문 방법">
+        <section class="section searchable-section" id="vendors" data-title="현수막 업체 디자인 주문 업체 인쇄소 서울인쇄 서울광고인쇄기업 조광용 010-6398-5543 choky01 강대상 포맥스 700 130 에이프린트 aprint 02-6272-6000 실사박사 1644-7484 워킹배너 실버배너 단기선교 비즈프린트 포토몬 bizprint 1644-1921 스티커 레이저 판스티커 전도지 포스터 엽서 안내지 티켓 큐카드 미니카드 백색모조 스노우 랑데부 배너 주보 굿즈 제작 주문 방법">
           <div class="section-head">
             <div class="section-title-wrap">
               <div class="section-icon" style="background:#FFF1F2;">🏪</div>
               <div>
                 <h2>출력 · 디자인 주문 업체</h2>
-                <p class="section-desc">현수막, 배너, 주보, 굿즈 등 디자인 제작·주문 업체를 한곳에서 관리합니다. 각 셀을 눌러 바로 입력하거나 새 업체를 추가할 수 있습니다.</p>
+                <p class="section-desc">실제 사용 중인 인쇄·제작 업체 정보(사이트·문의 번호)와 주문했던 사이즈·용지 레퍼런스를 정리했습니다.</p>
               </div>
             </div>
           </div>
 
+          <!-- 등록된 주요 업체 상세 카드 -->
+          <div class="vendor-card-list">
+            <!-- 1. 서울광고인쇄기업 (서울인쇄) — 최다 주문 메인 -->
+            <article class="vendor-card" style="border-color:#FCD34D;">
+              <div class="vendor-card-head" style="background:linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 100%);">
+                <div>
+                  <div class="vendor-card-title-row">
+                    <span class="vendor-card-title">🚩 서울광고인쇄기업 (서울인쇄)</span>
+                    <span class="badge badge-amber">현수막 최다 주문 · 1순위</span>
+                    <span class="badge badge-emerald">강대상 포맥스</span>
+                  </div>
+                  <p class="vendor-card-desc">현수막과 강대상 포맥스를 항상 주문하는 메인 업체입니다. (콘텐츠팀에서 가장 자주 주문하는 업체)</p>
+                </div>
+                <button class="btn btn-sm" type="button" data-lightbox="assets/seoul-print-card.jpg" data-caption="서울광고인쇄기업 (서울인쇄) 명함 및 약도 — 먹골역 5번출구 인근">🗺 명함 · 약도 보기</button>
+              </div>
+
+              <div class="vendor-meta-bar">
+                <div class="vendor-meta-item">
+                  <span class="vendor-meta-label">📞 문의 전화</span>
+                  <strong>010-6398-5543</strong>
+                  <button class="copy-btn" data-copy="010-6398-5543">복사</button>
+                </div>
+                <div class="vendor-meta-item">
+                  <span class="vendor-meta-label">✉️ 파일 접수 이메일</span>
+                  <code>choky01@naver.com</code>
+                  <button class="copy-btn" data-copy="choky01@naver.com">복사</button>
+                </div>
+                <div class="vendor-meta-item">
+                  <span class="vendor-meta-label">🏦 입금 계좌</span>
+                  <strong>농협 (조광용) 170309-52-077403</strong>
+                  <button class="copy-btn" data-copy="170309-52-077403" data-copy-label="계좌번호">복사</button>
+                </div>
+                <div class="vendor-meta-item">
+                  <span class="vendor-meta-label">📍 주소</span>
+                  <span>서울 중랑구 중랑역로 154 (2층) · 묵동 245-70 (1층 "황금마차" 간판 / 먹골역 5번출구)</span>
+                </div>
+              </div>
+
+              <div class="vendor-card-body">
+                <div class="vendor-spec-title">📋 주요 주문 품목</div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>품목</th>
+                        <th>사이즈 (mm)</th>
+                        <th>비고</th>
+                        <th style="width:70px;">복사</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr class="row-priority">
+                        <td><strong>🚩 현수막</strong></td>
+                        <td>행사별 상이</td>
+                        <td>가장 자주 주문하는 주된 품목 · <a href="#design-sizes">상단 현수막 사이즈 표</a> 참고</td>
+                        <td>-</td>
+                      </tr>
+                      <tr>
+                        <td><strong>🪧 강대상 포맥스</strong></td>
+                        <td class="dim-cell">700 × 130</td>
+                        <td>강대상 앞면 포맥스 제작</td>
+                        <td><button class="copy-btn" data-copy="700*130(mm)">복사</button></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </article>
+
+            <!-- 2. 에이프린트 -->
+            <article class="vendor-card">
+              <div class="vendor-card-head">
+                <div>
+                  <div class="vendor-card-title-row">
+                    <span class="vendor-card-title">🖨️ 에이프린트 (APRINT)</span>
+                    <span class="badge badge-blue">메인 인쇄 업체</span>
+                    <span class="badge badge-emerald">당일~1영업일 출고</span>
+                  </div>
+                  <p class="vendor-card-desc">전도지, 포스터, 엽서(안내지), 티켓, 큐카드, 미니카드 등 대부분의 인쇄물을 진행하는 업체입니다.</p>
+                </div>
+                <a class="btn btn-accent btn-sm" href="https://www.aprint1.com" target="_blank" rel="noopener">사이트 바로가기 ↗</a>
+              </div>
+
+              <div class="vendor-meta-bar">
+                <div class="vendor-meta-item">
+                  <span class="vendor-meta-label">🌐 사이트</span>
+                  <a href="https://www.aprint1.com" target="_blank" rel="noopener">www.aprint1.com</a>
+                </div>
+                <div class="vendor-meta-item">
+                  <span class="vendor-meta-label">📞 고객센터 문의</span>
+                  <strong>02-6272-6000</strong>
+                  <button class="copy-btn" data-copy="02-6272-6000">복사</button>
+                </div>
+                <div class="vendor-meta-item">
+                  <span class="vendor-meta-label">⏰ 상담 시간</span>
+                  <span>평일 09:00~18:00 (점심 12:00~13:00 · 홈페이지 카카오 채널 상담 가능)</span>
+                </div>
+              </div>
+
+              <div class="vendor-card-body">
+                <div class="vendor-spec-title">📋 실제 주문 사이즈 · 용지 참고 (9건)</div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th style="width:68px;">예시</th>
+                        <th>품목</th>
+                        <th>주문명 / 상품 구분</th>
+                        <th>사이즈 (mm)</th>
+                        <th>용지 · 인쇄 · 후가공</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><img class="vendor-spec-thumb" src="assets/aprint-2-poster.jpg" alt="새가족 초청 포스터 썸네일" loading="lazy" /></td>
+                        <td><span class="badge badge-purple">포스터</span></td>
+                        <td><strong>대학국 새가족 초청 포스터</strong><span class="vendor-spec-sub">[포스터] · 당일 출고</span></td>
+                        <td class="dim-cell">420 × 594 <span class="vendor-spec-sub">A2</span></td>
+                        <td>스노우 180g · 단면 컬러</td>
+                      </tr>
+                      <tr>
+                        <td><img class="vendor-spec-thumb" src="assets/aprint-1-guide.jpg" alt="기다리자 새초 안내지 썸네일" loading="lazy" /></td>
+                        <td><span class="badge badge-blue">안내지 · 엽서</span></td>
+                        <td><strong>기다리자 새초 안내지</strong><span class="vendor-spec-sub">[포스터] · 당일 출고</span></td>
+                        <td class="dim-cell">100 × 150</td>
+                        <td>백색모조 220g · 양면 컬러</td>
+                      </tr>
+                      <tr>
+                        <td><img class="vendor-spec-thumb" src="assets/aprint-4-tract1.jpg" alt="대학국 전도지 썸네일" loading="lazy" /></td>
+                        <td><span class="badge badge-emerald">전도지</span></td>
+                        <td><strong>대학국 전도지</strong><span class="vendor-spec-sub">[독판전단] · 당일 출고</span></td>
+                        <td class="dim-cell">100 × 150</td>
+                        <td>백색모조 260g · 양면 컬러</td>
+                      </tr>
+                      <tr>
+                        <td><img class="vendor-spec-thumb" src="assets/aprint-7-easter.jpg" alt="부활절 전도지 썸네일" loading="lazy" /></td>
+                        <td><span class="badge badge-emerald">전도지</span></td>
+                        <td><strong>예원교회 | 부활절 전도지</strong><span class="vendor-spec-sub">[독판전단] · 당일 출고</span></td>
+                        <td class="dim-cell">100 × 150</td>
+                        <td>백색모조 260g · 양면 컬러</td>
+                      </tr>
+                      <tr>
+                        <td><img class="vendor-spec-thumb" src="assets/aprint-8-tract2.jpg" alt="듀나미스 전도지 썸네일" loading="lazy" /></td>
+                        <td><span class="badge badge-emerald">전도지</span></td>
+                        <td><strong>듀나미스 전도지</strong><span class="vendor-spec-sub">[포스터] · 당일 출고</span></td>
+                        <td class="dim-cell">100 × 150</td>
+                        <td>스노우 250g · 양면 컬러</td>
+                      </tr>
+                      <tr>
+                        <td><img class="vendor-spec-thumb" src="assets/aprint-3-ticket.jpg" alt="기다렸어 기다릴게 새초 티켓 썸네일" loading="lazy" /></td>
+                        <td><span class="badge badge-amber">티켓</span></td>
+                        <td><strong>기다렸어 기다릴게 새초 티켓</strong><span class="vendor-spec-sub">[포스터] · 1영업일</span></td>
+                        <td class="dim-cell">170 × 70</td>
+                        <td>백색모조 260g · 양면 컬러 · <strong>1줄 미싱</strong></td>
+                      </tr>
+                      <tr>
+                        <td><img class="vendor-spec-thumb" src="assets/aprint-6-gospel-ticket.jpg" alt="가스펠매직 티켓 썸네일" loading="lazy" /></td>
+                        <td><span class="badge badge-amber">티켓</span></td>
+                        <td><strong>가스펠매직 티켓</strong><span class="vendor-spec-sub">[코팅없음 스노우250g 양면] · 당일</span></td>
+                        <td class="dim-cell">90 × 54 <span class="vendor-spec-sub">명함형</span></td>
+                        <td>코팅없음 스노우 250g · 양면</td>
+                      </tr>
+                      <tr>
+                        <td><img class="vendor-spec-thumb" src="assets/aprint-5-cuecard.jpg" alt="이르는 각처 큐카드 썸네일" loading="lazy" /></td>
+                        <td><span class="badge badge-rose">큐카드</span></td>
+                        <td><strong>이르는 각처 큐카드</strong><span class="vendor-spec-sub">[독판전단] · 당일 출고</span></td>
+                        <td class="dim-cell">148 × 210 <span class="vendor-spec-sub">A5</span></td>
+                        <td>스노우 250g · 단면 컬러</td>
+                      </tr>
+                      <tr>
+                        <td><img class="vendor-spec-thumb" src="assets/aprint-9-minicard.jpg" alt="대학국 원단 미니카드 썸네일" loading="lazy" /></td>
+                        <td><span class="badge badge-gray">미니카드</span></td>
+                        <td><strong>대학국 원단 미니카드</strong><span class="vendor-spec-sub">[랑데부 울트라 240g 단면] · 1영업일</span></td>
+                        <td class="dim-cell">85 × 55 <span class="vendor-spec-sub">명함형</span></td>
+                        <td>랑데부 울트라 240g (부드러운 느낌) · 단면</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </article>
+
+            <!-- 실사박사 -->
+            <article class="vendor-card">
+              <div class="vendor-card-head">
+                <div>
+                  <div class="vendor-card-title-row">
+                    <span class="vendor-card-title">🪧 실사박사</span>
+                    <span class="badge badge-amber">단기선교 배너 · 워킹배너</span>
+                    <span class="badge badge-gray">2026 여름 단기선교 사용</span>
+                  </div>
+                  <p class="vendor-card-desc"><strong>2026년 여름 단기선교</strong>에 사용된 배너(워킹배너 등)를 주문한 실사출력 전문 업체입니다.</p>
+                </div>
+                <a class="btn btn-accent btn-sm" href="https://1644-7484.com" target="_blank" rel="noopener">사이트 바로가기 ↗</a>
+              </div>
+
+              <div class="vendor-meta-bar">
+                <div class="vendor-meta-item">
+                  <span class="vendor-meta-label">🌐 사이트</span>
+                  <a href="https://1644-7484.com" target="_blank" rel="noopener">1644-7484.com</a>
+                </div>
+                <div class="vendor-meta-item">
+                  <span class="vendor-meta-label">📞 고객센터 문의</span>
+                  <strong>1644-7484</strong>
+                  <button class="copy-btn" data-copy="1644-7484">복사</button>
+                </div>
+                <div class="vendor-meta-item">
+                  <span class="vendor-meta-label">🚚 배송 · 위치</span>
+                  <span>경기 부천시 오정구 (부천 퀵서비스 가능)</span>
+                </div>
+              </div>
+
+              <div class="vendor-card-body">
+                <div class="vendor-spec-title">📋 주요 주문 품목</div>
+                <div class="table-wrap" style="margin-bottom:16px;">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>품목</th>
+                        <th>사용 이력</th>
+                        <th>규격 / 특징</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>🎒 워킹배너</strong></td>
+                        <td><span class="badge badge-amber">2026년 여름 단기선교</span></td>
+                        <td>배낭처럼 메고 다니며 홍보하는 이동형 배너 (X형 <code>50×120cm</code> / F형 <code>46×110cm</code>)</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="vendor-spec-title">💡 참고: 이런 배너 종류가 있어요</div>
+                <div class="banner-ref-grid">
+                  <div class="banner-ref-card">
+                    <img class="banner-ref-img" src="assets/silsa-walking-x.jpg" alt="워킹배너 X형 참고 이미지" loading="lazy" />
+                    <div class="banner-ref-info">
+                      <div class="banner-ref-name">워킹배너 X형 (단면)</div>
+                      <div class="banner-ref-size">50 × 120 cm</div>
+                      <div class="banner-ref-desc">배낭처럼 메고 다니는 직사각형 이동 배너 (SD 일반용 페트지 등)</div>
+                    </div>
+                  </div>
+                  <div class="banner-ref-card">
+                    <img class="banner-ref-img" src="assets/silsa-walking-f.jpg" alt="워킹배너 F형 참고 이미지" loading="lazy" />
+                    <div class="banner-ref-info">
+                      <div class="banner-ref-name">워킹배너 F형 (단면)</div>
+                      <div class="banner-ref-size">46 × 110 cm</div>
+                      <div class="banner-ref-desc">깃발(깃털) 형태의 이동형 배낭 배너 (SD 일반용 열전사 등)</div>
+                    </div>
+                  </div>
+                  <div class="banner-ref-card">
+                    <img class="banner-ref-img" src="assets/silsa-silver-banner.jpg" alt="실내게시대 실버배너 참고 이미지" loading="lazy" />
+                    <div class="banner-ref-info">
+                      <div class="banner-ref-name">실내게시대 / 실버배너</div>
+                      <div class="banner-ref-size">60 × 180 cm</div>
+                      <div class="banner-ref-desc">조립이 쉬운 스탠드형 실내 X배너 (출력물 60×160 / 180cm 가능)</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- 비즈프린트 (포토몬) -->
+            <article class="vendor-card">
+              <div class="vendor-card-head">
+                <div>
+                  <div class="vendor-card-title-row">
+                    <span class="vendor-card-title">🏷️ 비즈프린트 (PHOTOMON BIZPRINT)</span>
+                    <span class="badge badge-purple">스티커 메인 업체</span>
+                    <span class="badge badge-gray">레이저 판스티커</span>
+                  </div>
+                  <p class="vendor-card-desc">스티커(레이저 판스티커 등)를 주로 주문하는 포토몬 인쇄 업체입니다.</p>
+                </div>
+                <a class="btn btn-accent btn-sm" href="https://biz.photomon.com" target="_blank" rel="noopener">사이트 바로가기 ↗</a>
+              </div>
+
+              <div class="vendor-meta-bar">
+                <div class="vendor-meta-item">
+                  <span class="vendor-meta-label">🌐 사이트</span>
+                  <a href="https://biz.photomon.com" target="_blank" rel="noopener">biz.photomon.com</a>
+                </div>
+                <div class="vendor-meta-item">
+                  <span class="vendor-meta-label">📞 고객센터 문의</span>
+                  <strong>1644-1921</strong>
+                  <button class="copy-btn" data-copy="1644-1921">복사</button>
+                </div>
+                <div class="vendor-meta-item">
+                  <span class="vendor-meta-label">⏰ 상담 시간</span>
+                  <span>평일 09:00~18:00 (점심 12:00~13:00 · 주말/공휴일 휴무 · 챗봇 24시간)</span>
+                </div>
+              </div>
+
+              <div class="vendor-card-body">
+                <div class="vendor-spec-title">📋 실제 주문 스티커 참고 (2건)</div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th style="width:68px;">예시</th>
+                        <th>품목</th>
+                        <th>주문 형태</th>
+                        <th>참고 수량 · 단가</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><img class="vendor-spec-thumb" src="assets/bizprint-1-sticker.jpg" alt="레이저 판스티커 예시 1 썸네일" loading="lazy" /></td>
+                        <td><strong>레이저 판스티커</strong><span class="vendor-spec-sub">프레임 · 하트 자유 칼선 시트</span></td>
+                        <td>직접 만들기 · 파일 주문</td>
+                        <td>100매 · 약 48,000원</td>
+                      </tr>
+                      <tr>
+                        <td><img class="vendor-spec-thumb" src="assets/bizprint-2-sticker.jpg" alt="레이저 판스티커 예시 2 썸네일" loading="lazy" /></td>
+                        <td><strong>레이저 판스티커</strong><span class="vendor-spec-sub">포토 분할 스티커 시트</span></td>
+                        <td>직접 만들기 · 파일 주문</td>
+                        <td>100매 · 약 34,000원</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <h3 class="sub-heading">📝 전체 업체 요약표 (직접 추가·수정 가능)</h3>
           <div class="vendor-toolbar">
             <span class="vendor-hint">💡 셀을 클릭해 바로 수정 가능 (브라우저에 자동 저장 · 공유 반영은 아래 <strong>목록 복사</strong> 활용)</span>
             <div class="vendor-actions">
@@ -560,14 +886,14 @@
           </div>
         </section>
 
-        <!-- 5. 영상 출력 사이즈 · 폴더 정리 · 사진/영상 촬영 가이드 -->
-        <section class="section searchable-section" id="video" data-title="영상 출력 사이즈 드림홀 스카이아트홀 커버넌트홀 유튜브 인스타그램 폴더 정리 27년도 영상 사진 가이드 기본 촬영 원칙 예배 촬영 원칙 영상 촬영 가이드 PDF OBS 아이폰">
+        <!-- 5. 영상 출력 사이즈 · 폴더 정리 · 사진 가이드 · 미디어 전반적 이해 -->
+        <section class="section searchable-section" id="video" data-title="영상 출력 사이즈 드림홀 스카이아트홀 커버넌트홀 유튜브 인스타그램 폴더 정리 27년도 영상 사진 가이드 기본 촬영 원칙 기본 사진 촬영 가이드 예배 촬영 원칙 미디어 전반적 이해 PDF OBS 아이폰">
           <div class="section-head">
             <div class="section-title-wrap">
               <div class="section-icon" style="background:#EFF6FF;">🎬</div>
               <div>
                 <h2>영상 출력 사이즈 · 폴더 정리 · 촬영 가이드</h2>
-                <p class="section-desc">예배당 홀별 영상 해상도, 프로젝트 폴더 구조, 사진 가이드 및 영상 촬영 가이드(PDF 뷰어)입니다.</p>
+                <p class="section-desc">예배당 홀별 영상 해상도, 프로젝트 폴더 구조, 사진 가이드 및 미디어 전반적 이해 자료(PDF 뷰어)입니다.</p>
               </div>
             </div>
           </div>
@@ -658,10 +984,11 @@
                 <li><strong>준비물:</strong> 메인 SD + 여분 SD + 노트북 + 리더기</li>
               </ul>
               <div class="guide-actions">
-                <button class="btn btn-pending btn-sm" id="photoPrincipleBtn" data-pdf-pending="true">📄 기본 촬영 원칙 자료 보기 (첨부 예정)</button>
+                <button class="btn btn-accent btn-sm" id="photoPrincipleBtn" data-pdf-src="assets/photo-guide.pdf" data-pdf-title="📷 기본 사진 촬영 가이드 (총 22p)">📄 기본 사진 촬영 가이드 PDF 보기 (22p)</button>
+                <a class="btn btn-sm" href="assets/photo-guide.pdf" target="_blank" rel="noopener">새 탭에서 열기 ↗</a>
               </div>
               <p style="font-size:12px;color:#92400E;margin-top:8px;">
-                자료 파일이 첨부되면 위 버튼에서 바로 PDF 뷰어로 넘겨볼 수 있도록 연결됩니다.
+                장비·자세·구도·앵글·노출·교회 행사 촬영 팁까지 22페이지 가이드를 화면 중앙 뷰어로 바로 넘겨볼 수 있습니다.
               </p>
             </div>
 
@@ -684,17 +1011,17 @@
             </div>
           </div>
 
-          <!-- 영상 촬영 가이드 -->
-          <h3 class="sub-heading">🎥 영상 촬영 가이드</h3>
+          <!-- 미디어 전반적 이해 -->
+          <h3 class="sub-heading">🎥 미디어 전반적 이해</h3>
           <div class="guide-feature-card">
             <div class="guide-feature-info">
-              <div class="guide-feature-title">📘 영상 촬영 가이드 자료 (총 74페이지)</div>
+              <div class="guide-feature-title">📘 미디어 전반적 이해 자료 (총 74페이지)</div>
               <div class="guide-feature-desc">
                 버튼을 누르면 화면 중앙에 크게 열리며, 좌우 버튼·키보드 화살표(←/→)로 페이지를 넘겨가며 바로 확인할 수 있습니다.
               </div>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:8px;">
-              <button class="btn btn-accent" data-pdf-src="assets/video-guide.pdf" data-pdf-title="🎥 영상 촬영 가이드 (총 74p)">📄 영상 촬영 가이드 PDF 보기</button>
+              <button class="btn btn-accent" data-pdf-src="assets/video-guide.pdf" data-pdf-title="🎥 미디어 전반적 이해 (총 74p)">📄 미디어 전반적 이해 PDF 보기</button>
               <a class="btn" href="assets/video-guide.pdf" target="_blank" rel="noopener">새 탭에서 열기 ↗</a>
             </div>
           </div>
@@ -1118,6 +1445,6 @@
   <div class="toast" id="toast"></div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
