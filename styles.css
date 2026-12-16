@@ -1046,48 +1046,149 @@ tbody tr:hover {
   display: block;
 }
 
-details.ministry-card {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  margin-bottom: 10px;
-  overflow: hidden;
-}
-
-details.ministry-card summary {
-  padding: 13px 16px;
-  font-size: 14.5px;
-  font-weight: 800;
-  cursor: pointer;
-  list-style: none;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: #FAFAFB;
-}
-
-details.ministry-card summary::-webkit-details-marker {
-  display: none;
-}
-
-details.ministry-card summary::after {
-  content: "▾";
-  font-size: 14px;
-  color: var(--text-muted);
-  transition: transform 0.2s;
-}
-
-details.ministry-card[open] summary::after {
-  transform: rotate(180deg);
-}
-
-.ministry-body {
-  padding: 16px;
-  border-top: 1px solid var(--border);
+/* Quarterly Event Title Cards (Non-toggle) */
+.event-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  font-size: 13.5px;
+  gap: 10px;
+}
+
+.event-title-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: #FAFAFB;
+  padding: 14px 18px;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.event-title-card:hover {
+  background: var(--surface);
+  border-color: var(--border-strong);
+}
+
+/* Password Cell */
+.pw-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pw-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+.pw-value {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: #F3F4F6;
+  padding: 2px 7px;
+  border-radius: 5px;
+  letter-spacing: 0.08em;
+  min-width: 86px;
+  display: inline-block;
+  text-align: center;
+}
+
+.pw-value.revealed {
+  color: #0F172A;
+  background: #FEF3C7;
+  letter-spacing: 0;
+  text-align: left;
+}
+
+.pw-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+
+.pw-toggle-btn:hover {
+  border-color: var(--accent-amber);
+  color: #B45309;
+  background: var(--accent-amber-soft);
+}
+
+/* Guide Action Cards & Buttons */
+.guide-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.guide-feature-card {
+  border: 1px solid #BFDBFE;
+  background: linear-gradient(135deg, #EFF6FF 0%, #FFFFFF 100%);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.guide-feature-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.guide-feature-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: #0F172A;
+}
+
+.guide-feature-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.btn-accent {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #FFFFFF;
+}
+
+.btn-accent:hover {
+  background: #1D4ED8;
+  border-color: #1D4ED8;
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
+.btn-pending {
+  background: #FFFFFF;
+  border: 1px dashed #D97706;
+  color: #B45309;
+}
+
+.btn-pending:hover {
+  background: #FEF3C7;
 }
 
 /* Lightbox Modal */
@@ -1096,26 +1197,67 @@ details.ministry-card[open] summary::after {
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: rgba(15, 23, 42, 0.88);
+  background: rgba(15, 23, 42, 0.9);
   backdrop-filter: blur(6px);
-  padding: 24px;
+  padding: 20px;
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 .lightbox.open {
   display: flex;
 }
 
+.lightbox-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(94vw, 1180px);
+  max-height: 78vh;
+}
+
 .lightbox img {
-  max-width: min(94vw, 1180px);
-  max-height: 80vh;
+  max-width: 100%;
+  max-height: 76vh;
   border-radius: 10px;
   box-shadow: var(--shadow-lg);
   background: #0F172A;
+  object-fit: contain;
 }
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(15, 23, 42, 0.72);
+  color: #FFFFFF;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, transform 0.15s;
+  z-index: 2;
+}
+
+.lightbox-nav:hover {
+  background: rgba(37, 99, 235, 0.9);
+}
+
+.lightbox-nav.visible {
+  display: inline-flex;
+}
+
+.lightbox-prev { left: 10px; }
+.lightbox-next { right: 10px; }
 
 .lightbox-bar {
   display: flex;
@@ -1128,6 +1270,27 @@ details.ministry-card[open] summary::after {
   font-weight: 600;
 }
 
+.lightbox-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.lightbox-counter {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #E2E8F0;
+  background: rgba(255, 255, 255, 0.14);
+  padding: 4px 10px;
+  border-radius: 999px;
+  display: none;
+}
+
+.lightbox-counter.visible {
+  display: inline-block;
+}
+
 .lightbox-close {
   background: rgba(255, 255, 255, 0.16);
   color: #FFFFFF;
@@ -1137,12 +1300,294 @@ details.ministry-card[open] summary::after {
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
+  font-family: inherit;
+}
+
+.lightbox-dots {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.lightbox-dots.visible {
+  display: flex;
+}
+
+.lightbox-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.15s, background 0.15s;
+}
+
+.lightbox-dot.active {
+  background: #FBBF24;
+  transform: scale(1.25);
+}
+
+/* PDF Modal Viewer (Large centered dialog, smaller than fullscreen) */
+.pdf-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(5px);
+  padding: 20px;
+  align-items: center;
+  justify-content: center;
+}
+
+.pdf-modal.open {
+  display: flex;
+}
+
+.pdf-dialog {
+  width: min(92vw, 1040px);
+  height: min(88vh, 820px);
+  background: #1E293B;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: #FFFFFF;
+}
+
+.pdf-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  background: #0F172A;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  flex-shrink: 0;
+}
+
+.pdf-title {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #FFFFFF;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pdf-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.pdf-open-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 11px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #E2E8F0;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.pdf-open-link:hover {
+  background: rgba(255, 255, 255, 0.16);
+  text-decoration: none;
+}
+
+.pdf-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 56px;
+  overflow: auto;
+  background: #1E293B;
+}
+
+.pdf-canvas-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.pdf-canvas-wrap canvas {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  background: #FFFFFF;
+}
+
+.pdf-fallback-frame {
+  display: none;
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 8px;
+  background: #FFFFFF;
+}
+
+.pdf-loading {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  background: rgba(30, 41, 59, 0.85);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #E2E8F0;
+  z-index: 3;
+}
+
+.pdf-loading.visible {
+  display: flex;
+}
+
+.pdf-side-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(15, 23, 42, 0.72);
+  color: #FFFFFF;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  transition: background 0.15s;
+}
+
+.pdf-side-nav:hover:not(:disabled) {
+  background: var(--primary);
+}
+
+.pdf-side-nav:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.pdf-side-prev { left: 10px; }
+.pdf-side-next { right: 10px; }
+
+.pdf-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 10px 18px;
+  background: #0F172A;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  flex-shrink: 0;
+}
+
+.pdf-ctrl-btn {
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s;
+}
+
+.pdf-ctrl-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.pdf-ctrl-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.pdf-page-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #CBD5E1;
+}
+
+.pdf-page-jump input {
+  width: 54px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: #1E293B;
+  color: #FFFFFF;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: inherit;
+}
+
+/* Floating Scroll-to-Top Button */
+.scroll-top-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: #0F172A;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.22);
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease, background 0.15s;
+}
+
+.scroll-top-btn.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.scroll-top-btn:hover {
+  background: var(--primary);
 }
 
 /* Toast */
 .toast {
   position: fixed;
-  bottom: 24px;
+  bottom: 76px;
   right: 24px;
   z-index: 120;
   background: #111827;
@@ -1233,6 +1678,29 @@ details.ministry-card[open] summary::after {
   .vendor-form-grid {
     grid-template-columns: 1fr;
   }
+  .pdf-modal {
+    padding: 10px;
+  }
+  .pdf-dialog {
+    width: 96vw;
+    height: 88vh;
+  }
+  .pdf-body {
+    padding: 12px 10px;
+  }
+  .pdf-side-nav {
+    display: none;
+  }
+  .scroll-top-btn {
+    bottom: 18px;
+    right: 16px;
+    padding: 9px 13px;
+    font-size: 12.5px;
+  }
+  .toast {
+    bottom: 68px;
+    right: 16px;
+  }
 }
 
 @media print {
@@ -1242,8 +1710,11 @@ details.ministry-card[open] summary::after {
   .filter-bar,
   .vendor-actions,
   .copy-btn,
+  .pw-toggle-btn,
+  .scroll-top-btn,
   .toast,
-  .lightbox {
+  .lightbox,
+  .pdf-modal {
     display: none !important;
   }
   .main {

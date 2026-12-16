@@ -1,6 +1,5 @@
 (() => {
   const STORAGE_KEYS = {
-    checks: 'contents_handover_checks_v1',
     vendors: 'contents_handover_vendors_v1',
   };
 
@@ -39,6 +38,18 @@
     },
   ];
 
+  const GALLERIES = {
+    'online-bulletin': [
+      { src: 'assets/online-bulletin-cover.jpg', caption: '온라인 주보 — 표지 (카카오톡 전송 썸네일)' },
+      { src: 'assets/online-bulletin-1.jpg', caption: '온라인 주보 1 — 표지 · 예배 안내 · 섬기는 이' },
+      { src: 'assets/online-bulletin-2.jpg', caption: '온라인 주보 2 — 기획면 (왼쪽)' },
+      { src: 'assets/online-bulletin-3.jpg', caption: '온라인 주보 3 — 기획면 (오른쪽)' },
+      { src: 'assets/online-bulletin-4.jpg', caption: '온라인 주보 4 — 예배 순서 · 성경 본문 · 헌금' },
+      { src: 'assets/online-bulletin-5.jpg', caption: '온라인 주보 5 — 사명선언문 · 듀나미스 소식 · 광고' },
+      { src: 'assets/online-bulletin-6.jpg', caption: '온라인 주보 6 — 지난 주 강단말씀 · 새가족 안내' },
+    ],
+  };
+
   // Toast helper
   const toastEl = document.getElementById('toast');
   let toastTimer = null;
@@ -54,9 +65,11 @@
     const btn = e.target.closest('[data-copy]');
     if (!btn) return;
     const text = btn.getAttribute('data-copy');
+    const label = btn.getAttribute('data-copy-label');
+    const toastMsg = label ? `${label} 복사 완료!` : `복사 완료: ${text}`;
     try {
       await navigator.clipboard.writeText(text);
-      showToast(`복사 완료: ${text}`);
+      showToast(toastMsg);
     } catch {
       const ta = document.createElement('textarea');
       ta.value = text;
@@ -64,8 +77,37 @@
       ta.select();
       document.execCommand('copy');
       ta.remove();
-      showToast(`복사 완료: ${text}`);
+      showToast(toastMsg);
     }
+  });
+
+  // Password Reveal / Hide Toggle
+  document.addEventListener('click', (e) => {
+    const toggleBtn = e.target.closest('.pw-toggle-btn');
+    if (!toggleBtn) return;
+    const cell = toggleBtn.closest('.pw-cell');
+    const valEl = cell?.querySelector('.pw-value');
+    if (!valEl) return;
+    const revealed = valEl.classList.toggle('revealed');
+    if (revealed) {
+      valEl.textContent = valEl.dataset.pw || '';
+      toggleBtn.textContent = '🙈 숨기기';
+    } else {
+      valEl.textContent = '••••••••';
+      toggleBtn.textContent = '👁 보기';
+    }
+  });
+
+  // Floating Scroll-to-Top Button
+  const scrollTopBtn = document.getElementById('scrollTopBtn');
+  function updateScrollTopBtn() {
+    if (!scrollTopBtn) return;
+    scrollTopBtn.classList.toggle('visible', window.scrollY > 300);
+  }
+  window.addEventListener('scroll', updateScrollTopBtn, { passive: true });
+  updateScrollTopBtn();
+  scrollTopBtn?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
   // Mobile sidebar drawer
@@ -134,16 +176,50 @@
     });
   }
 
-  // Image Lightbox
+  // Image & Multi-Slide Gallery Lightbox
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightboxImg');
   const lightboxCaption = document.getElementById('lightboxCaption');
+  const lightboxCounter = document.getElementById('lightboxCounter');
   const lightboxClose = document.getElementById('lightboxClose');
+  const lightboxPrev = document.getElementById('lightboxPrev');
+  const lightboxNext = document.getElementById('lightboxNext');
+  const lightboxDots = document.getElementById('lightboxDots');
 
-  function openLightbox(src, caption) {
-    lightboxImg.src = src;
-    lightboxImg.alt = caption;
-    lightboxCaption.textContent = caption;
+  let galleryItems = [];
+  let galleryIdx = 0;
+  let lbTouchStartX = 0;
+
+  function renderLightboxSlide() {
+    const item = galleryItems[galleryIdx];
+    if (!item) return;
+    lightboxImg.src = item.src;
+    lightboxImg.alt = item.caption || '';
+    lightboxCaption.textContent = item.caption || '';
+
+    const isMulti = galleryItems.length > 1;
+    lightboxPrev.classList.toggle('visible', isMulti);
+    lightboxNext.classList.toggle('visible', isMulti);
+    lightboxCounter.classList.toggle('visible', isMulti);
+    lightboxDots.classList.toggle('visible', isMulti);
+
+    if (isMulti) {
+      lightboxCounter.textContent = `${galleryIdx + 1} / ${galleryItems.length}`;
+      lightboxDots.innerHTML = galleryItems
+        .map(
+          (_, i) =>
+            `<button class="lightbox-dot ${i === galleryIdx ? 'active' : ''}" type="button" data-slide="${i}" aria-label="${i + 1}번 이미지"></button>`
+        )
+        .join('');
+    } else {
+      lightboxDots.innerHTML = '';
+    }
+  }
+
+  function openLightboxItems(items, startIndex = 0) {
+    galleryItems = items;
+    galleryIdx = startIndex;
+    renderLightboxSlide();
     lightbox.classList.add('open');
     document.body.style.overflow = 'hidden';
   }
@@ -153,15 +229,248 @@
     document.body.style.overflow = '';
   }
 
+  function stepLightbox(delta) {
+    if (galleryItems.length <= 1) return;
+    galleryIdx = (galleryIdx + delta + galleryItems.length) % galleryItems.length;
+    renderLightboxSlide();
+  }
+
   document.querySelectorAll('[data-lightbox]').forEach((card) => {
     card.addEventListener('click', () => {
-      openLightbox(card.dataset.lightbox, card.dataset.caption || '');
+      openLightboxItems([{ src: card.dataset.lightbox, caption: card.dataset.caption || '' }], 0);
     });
   });
 
-  lightboxClose.addEventListener('click', closeLightbox);
-  lightbox.addEventListener('click', (e) => {
+  document.querySelectorAll('[data-gallery]').forEach((card) => {
+    card.addEventListener('click', () => {
+      const key = card.dataset.gallery;
+      const items = GALLERIES[key];
+      if (items && items.length) {
+        openLightboxItems(items, 0);
+      }
+    });
+  });
+
+  lightboxPrev?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    stepLightbox(-1);
+  });
+  lightboxNext?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    stepLightbox(1);
+  });
+  lightboxDots?.addEventListener('click', (e) => {
+    const dot = e.target.closest('[data-slide]');
+    if (!dot) return;
+    galleryIdx = Number(dot.dataset.slide);
+    renderLightboxSlide();
+  });
+  lightboxClose?.addEventListener('click', closeLightbox);
+  lightbox?.addEventListener('click', (e) => {
     if (e.target === lightbox) closeLightbox();
+  });
+
+  lightbox?.addEventListener('touchstart', (e) => {
+    lbTouchStartX = e.changedTouches[0].clientX;
+  }, { passive: true });
+  lightbox?.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - lbTouchStartX;
+    if (Math.abs(dx) > 45) {
+      stepLightbox(dx < 0 ? 1 : -1);
+    }
+  }, { passive: true });
+
+  // PDF Modal Viewer (PDF.js with clean iframe fallback)
+  const pdfModal = document.getElementById('pdfModal');
+  const pdfTitleEl = document.getElementById('pdfTitle');
+  const pdfNewTabLink = document.getElementById('pdfNewTabLink');
+  const pdfClose = document.getElementById('pdfClose');
+  const pdfBody = document.getElementById('pdfBody');
+  const pdfLoading = document.getElementById('pdfLoading');
+  const pdfLoadingText = document.getElementById('pdfLoadingText');
+  const pdfCanvasWrap = document.getElementById('pdfCanvasWrap');
+  const pdfCanvas = document.getElementById('pdfCanvas');
+  const pdfFallbackFrame = document.getElementById('pdfFallbackFrame');
+  const pdfFooter = document.getElementById('pdfFooter');
+  const pdfPrevBtn = document.getElementById('pdfPrevBtn');
+  const pdfNextBtn = document.getElementById('pdfNextBtn');
+  const pdfSidePrev = document.getElementById('pdfSidePrev');
+  const pdfSideNext = document.getElementById('pdfSideNext');
+  const pdfPageInput = document.getElementById('pdfPageInput');
+  const pdfPageCount = document.getElementById('pdfPageCount');
+
+  let currentPdfDoc = null;
+  let currentPdfUrl = '';
+  let currentPdfPage = 1;
+  let pdfRendering = false;
+  let pdfPendingPage = null;
+  let pdfTouchStartX = 0;
+
+  if (window.pdfjsLib) {
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+      'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  }
+
+  function updatePdfControls() {
+    const total = currentPdfDoc ? currentPdfDoc.numPages : 0;
+    pdfPageInput.value = currentPdfPage;
+    pdfPageInput.max = total || 1;
+    pdfPageCount.textContent = total || '-';
+    const atStart = currentPdfPage <= 1;
+    const atEnd = !total || currentPdfPage >= total;
+    pdfPrevBtn.disabled = atStart;
+    pdfSidePrev.disabled = atStart;
+    pdfNextBtn.disabled = atEnd;
+    pdfSideNext.disabled = atEnd;
+  }
+
+  async function renderPdfPage(num) {
+    if (!currentPdfDoc) return;
+    pdfRendering = true;
+    try {
+      const page = await currentPdfDoc.getPage(num);
+      const unscaled = page.getViewport({ scale: 1 });
+      const availW = Math.max(300, pdfBody.clientWidth - 120);
+      const availH = Math.max(260, pdfBody.clientHeight - 36);
+      const cssScale = Math.min(availW / unscaled.width, availH / unscaled.height, 2.0);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const viewport = page.getViewport({ scale: cssScale * dpr });
+
+      const ctx = pdfCanvas.getContext('2d');
+      pdfCanvas.width = Math.floor(viewport.width);
+      pdfCanvas.height = Math.floor(viewport.height);
+      pdfCanvas.style.width = `${Math.floor(unscaled.width * cssScale)}px`;
+      pdfCanvas.style.height = `${Math.floor(unscaled.height * cssScale)}px`;
+
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      pdfLoading.classList.remove('visible');
+    } catch {
+      enablePdfFallback(currentPdfUrl);
+    } finally {
+      pdfRendering = false;
+      updatePdfControls();
+      if (pdfPendingPage !== null) {
+        const next = pdfPendingPage;
+        pdfPendingPage = null;
+        renderPdfPage(next);
+      }
+    }
+  }
+
+  function queuePdfPage(num) {
+    if (!currentPdfDoc) return;
+    const clamped = Math.max(1, Math.min(currentPdfDoc.numPages, num));
+    currentPdfPage = clamped;
+    updatePdfControls();
+    if (pdfRendering) {
+      pdfPendingPage = clamped;
+    } else {
+      renderPdfPage(clamped);
+    }
+  }
+
+  function enablePdfFallback(url) {
+    pdfLoading.classList.remove('visible');
+    pdfCanvasWrap.style.display = 'none';
+    pdfSidePrev.style.display = 'none';
+    pdfSideNext.style.display = 'none';
+    pdfFooter.style.display = 'none';
+    pdfFallbackFrame.src = `${url}#view=Fit`;
+    pdfFallbackFrame.style.display = 'block';
+  }
+
+  async function openPdfModal(url, title) {
+    pdfTitleEl.textContent = title || 'PDF 문서 보기';
+    pdfNewTabLink.href = url;
+    pdfModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+
+    // Reset fallback view
+    pdfFallbackFrame.style.display = 'none';
+    pdfFallbackFrame.src = '';
+    pdfCanvasWrap.style.display = 'flex';
+    pdfSidePrev.style.display = '';
+    pdfSideNext.style.display = '';
+    pdfFooter.style.display = 'flex';
+
+    if (!window.pdfjsLib) {
+      enablePdfFallback(url);
+      return;
+    }
+
+    if (currentPdfUrl === url && currentPdfDoc) {
+      renderPdfPage(currentPdfPage);
+      return;
+    }
+
+    currentPdfUrl = url;
+    currentPdfDoc = null;
+    currentPdfPage = 1;
+    pdfLoadingText.textContent = 'PDF 불러오는 중...';
+    pdfLoading.classList.add('visible');
+    updatePdfControls();
+
+    try {
+      const loadingTask = window.pdfjsLib.getDocument(url);
+      loadingTask.onProgress = (p) => {
+        if (p.total) {
+          const pct = Math.min(100, Math.round((p.loaded / p.total) * 100));
+          pdfLoadingText.textContent = `PDF 불러오는 중... (${pct}%)`;
+        }
+      };
+      currentPdfDoc = await loadingTask.promise;
+      updatePdfControls();
+      await renderPdfPage(1);
+    } catch {
+      enablePdfFallback(url);
+    }
+  }
+
+  function closePdfModal() {
+    pdfModal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('click', (e) => {
+    const pendingBtn = e.target.closest('[data-pdf-pending]');
+    if (pendingBtn) {
+      showToast('자료 파일 첨부 대기 중입니다. 파일을 첨부해 주시면 바로 연결됩니다!');
+      return;
+    }
+    const pdfBtn = e.target.closest('[data-pdf-src]');
+    if (pdfBtn) {
+      openPdfModal(pdfBtn.dataset.pdfSrc, pdfBtn.dataset.pdfTitle);
+    }
+  });
+
+  pdfPrevBtn?.addEventListener('click', () => queuePdfPage(currentPdfPage - 1));
+  pdfNextBtn?.addEventListener('click', () => queuePdfPage(currentPdfPage + 1));
+  pdfSidePrev?.addEventListener('click', () => queuePdfPage(currentPdfPage - 1));
+  pdfSideNext?.addEventListener('click', () => queuePdfPage(currentPdfPage + 1));
+  pdfPageInput?.addEventListener('change', () => {
+    const val = parseInt(pdfPageInput.value, 10);
+    if (!Number.isNaN(val)) queuePdfPage(val);
+  });
+  pdfClose?.addEventListener('click', closePdfModal);
+  pdfModal?.addEventListener('click', (e) => {
+    if (e.target === pdfModal) closePdfModal();
+  });
+
+  pdfBody?.addEventListener('touchstart', (e) => {
+    pdfTouchStartX = e.changedTouches[0].clientX;
+  }, { passive: true });
+  pdfBody?.addEventListener('touchend', (e) => {
+    if (!currentPdfDoc) return;
+    const dx = e.changedTouches[0].clientX - pdfTouchStartX;
+    if (Math.abs(dx) > 45) {
+      queuePdfPage(currentPdfPage + (dx < 0 ? 1 : -1));
+    }
+  }, { passive: true });
+
+  window.addEventListener('resize', () => {
+    if (pdfModal.classList.contains('open') && currentPdfDoc) {
+      renderPdfPage(currentPdfPage);
+    }
   });
 
   // Quarterly Tabs
@@ -175,75 +484,6 @@
       if (panel) panel.classList.add('active');
     });
   });
-
-  // Interactive Checklists with localStorage
-  function loadChecks() {
-    try {
-      return JSON.parse(localStorage.getItem(STORAGE_KEYS.checks) || '{}');
-    } catch {
-      return {};
-    }
-  }
-
-  function saveChecks(state) {
-    try {
-      localStorage.setItem(STORAGE_KEYS.checks, JSON.stringify(state));
-    } catch {
-      // ignore storage quota errors
-    }
-  }
-
-  const checkState = loadChecks();
-  const checkboxes = Array.from(document.querySelectorAll('input[type="checkbox"][data-check]'));
-
-  function updateHandoverProgress() {
-    const hoBoxes = checkboxes.filter((cb) => cb.dataset.check.startsWith('ho-'));
-    const done = hoBoxes.filter((cb) => cb.checked).length;
-    const pct = hoBoxes.length ? Math.round((done / hoBoxes.length) * 100) : 0;
-    const bar = document.getElementById('handoverProgressBar');
-    const label = document.getElementById('handoverProgressLabel');
-    if (bar) bar.style.width = `${pct}%`;
-    if (label) label.textContent = `${done} / ${hoBoxes.length} 완료`;
-  }
-
-  checkboxes.forEach((cb) => {
-    const key = cb.dataset.check;
-    const item = cb.closest('.check-item');
-    if (checkState[key]) {
-      cb.checked = true;
-      item?.classList.add('checked');
-    }
-    const toggle = () => {
-      checkState[key] = cb.checked;
-      item?.classList.toggle('checked', cb.checked);
-      saveChecks(checkState);
-      updateHandoverProgress();
-    };
-    cb.addEventListener('change', toggle);
-    item?.addEventListener('click', (e) => {
-      if (e.target !== cb) {
-        cb.checked = !cb.checked;
-        toggle();
-      }
-    });
-  });
-  updateHandoverProgress();
-
-  const resetHandoverBtn = document.getElementById('resetHandoverBtn');
-  if (resetHandoverBtn) {
-    resetHandoverBtn.addEventListener('click', () => {
-      checkboxes
-        .filter((cb) => cb.dataset.check.startsWith('ho-'))
-        .forEach((cb) => {
-          cb.checked = false;
-          cb.closest('.check-item')?.classList.remove('checked');
-          delete checkState[cb.dataset.check];
-        });
-      saveChecks(checkState);
-      updateHandoverProgress();
-      showToast('인계 체크리스트를 초기화했습니다.');
-    });
-  }
 
   // Editable Vendor Table
   function loadVendors() {
@@ -374,7 +614,7 @@
     showToast('업체 표를 기본 틀로 초기화했습니다.');
   });
 
-  // Live Search (⌘K / /)
+  // Live Search (⌘K)
   const searchInput = document.getElementById('searchInput');
   const searchStatus = document.getElementById('searchStatus');
   const searchStatusText = document.getElementById('searchStatusText');
@@ -406,16 +646,35 @@
     searchInput.focus();
   });
 
+  // Keyboard shortcuts
   document.addEventListener('keydown', (e) => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
       searchInput?.focus();
     } else if (e.key === 'Escape') {
-      if (lightbox.classList.contains('open')) {
+      if (pdfModal.classList.contains('open')) {
+        closePdfModal();
+      } else if (lightbox.classList.contains('open')) {
         closeLightbox();
       } else if (document.activeElement === searchInput && searchInput.value) {
         searchInput.value = '';
         runSearch('');
+      }
+    } else if (pdfModal.classList.contains('open') && document.activeElement !== pdfPageInput) {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        queuePdfPage(currentPdfPage - 1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        queuePdfPage(currentPdfPage + 1);
+      }
+    } else if (lightbox.classList.contains('open')) {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        stepLightbox(-1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        stepLightbox(1);
       }
     }
   });
